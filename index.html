@@ -1096,6 +1096,7 @@
                 const tokenClient = google.accounts.oauth2.initTokenClient({
                     client_id: clientId,
                     scope,
+                    include_granted_scopes: false,
                     callback: (resp) => {
                         if (resp && resp.access_token) {
                             onToken(resp.access_token, resp.expires_in || 3600);
