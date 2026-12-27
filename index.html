@@ -1224,11 +1224,20 @@
             } catch (e) {console.error('Failed to load state:', e);}
         }
 
-        function saveState() {
-            state.lastUpdated = new Date().toISOString();
+        function saveState(touchTimestamp = true) {
+            if (touchTimestamp) {
+                state.lastUpdated = new Date().toISOString();
+            }
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {console.error('Failed to save state:', e);}
+        }
+
+        function saveGHClientId() {
+            state.ghClientId = document.getElementById('gh-client-id').value.trim();
+            saveState(false); // Don't stamp lastUpdated on a fresh device
+            updateIntegrationsUI();
+            showToast('Google Cloud Client ID saved');
         }
 
         // Unit Helpers
@@ -1390,8 +1399,10 @@
                     if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
                         const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
                         const localTime = Date.parse(state.lastUpdated || 0) || 0;
+                        const localIsEmpty = state.history.length === 0;
+                        const remoteHasData = remoteData.history.length > 0;
 
-                        if (remoteTime > localTime) {
+                        if ((localIsEmpty && remoteHasData) || remoteTime > localTime) {
                             state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
                             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                             updateUnitUI();
@@ -1399,8 +1410,8 @@
                             renderDashboard();
                             renderRoutines();
                             renderHistoryLog();
-                            showToast('Restored newer backup from Google Drive');
-                        } else if (localTime > remoteTime) {
+                            showToast('Restored backup from Google Drive');
+                        } else if (localTime > remoteTime && !localIsEmpty) {
                             await saveBackupToDrive(driveAccessToken, state);
                             showToast('Synced local data to Google Drive');
                         }
