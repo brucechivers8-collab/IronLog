@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IronLog — Personal Workout Tracker & Google Health Sync</title>
+    <title>IronLog — Personal Workout Tracker &amp; Google Health Sync</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Font: Inter -->
@@ -99,7 +99,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="IronLog">
-
 </head>
 
 <body
@@ -148,17 +147,22 @@
             </button>
         </nav>
 
-        <!-- Sidebar Google Health Status -->
-        <div class="p-4 border-t border-slate-800 space-y-2.5">
+        <!-- Sidebar Integration Statuses -->
+        <div class="p-4 border-t border-slate-800 space-y-2">
             <div onclick="switchView('settings')"
-                class="cursor-pointer bg-slate-900 hover:bg-slate-850 rounded-xl p-3 border border-slate-800 transition-colors">
-                <div class="flex items-center justify-between mb-1">
+                class="cursor-pointer bg-slate-900 hover:bg-slate-850 rounded-xl p-2.5 border border-slate-800 transition-colors space-y-2">
+                <div class="flex items-center justify-between">
                     <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                        <i class="fa-solid fa-heart-pulse text-sky-400"></i> Google Health
+                        <i class="fa-solid fa-heart-pulse text-sky-400 w-3.5 text-center"></i> Google Health
                     </span>
                     <span id="sidebar-gh-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 </div>
-                <p id="sidebar-gh-status" class="text-[10px] text-slate-400">Demo Sync Ready</p>
+                <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/80">
+                    <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-brands fa-google-drive text-emerald-400 w-3.5 text-center"></i> Google Drive
+                    </span>
+                    <span id="sidebar-drive-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                </div>
             </div>
             <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800 flex items-center justify-between">
                 <span class="text-xs text-slate-400">Unit</span>
@@ -479,50 +483,31 @@
                 </div>
             </section>
 
-            <!-- ==================== SETTINGS & GOOGLE HEALTH SYNC VIEW ==================== -->
+            <!-- ==================== SETTINGS & INTEGRATIONS VIEW ==================== -->
             <section id="view-settings" class="view-section hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings &amp; Google Health
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings &amp; Integrations
                     </h2>
-                    <p class="text-sm text-slate-400 mt-1">Configure automatic workout syncing into Google Health and
-                        manage your local data.</p>
+                    <p class="text-sm text-slate-400 mt-1">Manage your Google Cloud credentials, Google Health sync,
+                        Google Drive backups, and local preferences.</p>
                 </div>
 
-                <!-- Google Health Integration Card -->
-                <div
-                    class="bg-slate-800 rounded-2xl p-5 sm:p-6 border border-sky-500/30 shadow-lg shadow-sky-900/10 space-y-5">
-                    <div
-                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700/60">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
-                                <i class="fa-solid fa-heart-pulse text-xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-white">Google Health Integration</h3>
-                                <p class="text-xs text-slate-400">Push completed strength sessions directly to your
-                                    Google Health profile.</p>
-                            </div>
+                <!-- Parent: Google Integrations Card -->
+                <div class="bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-700/70 shadow-lg space-y-6">
+                    <!-- Parent Header -->
+                    <div class="flex items-center gap-3 pb-4 border-b border-slate-700/60">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-white">
+                            <i class="fa-brands fa-google text-lg"></i>
                         </div>
-                        <span id="gh-connection-badge"
-                            class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                            Not Connected
-                        </span>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Google Integrations</h3>
+                            <p class="text-xs text-slate-400">Shared Google Cloud OAuth configuration used by both
+                                Google Health and Google Drive.</p>
+                        </div>
                     </div>
 
-                    <div
-                        class="bg-slate-900/70 rounded-xl p-4 border border-slate-700/60 text-xs text-slate-300 leading-relaxed space-y-1.5">
-                        <p><strong class="text-white">How IronLog syncs:</strong> Completed workouts are written via the
-                            <strong>Google Health API v4</strong> (<code
-                                class="text-sky-300 bg-slate-800 px-1.5 py-0.5 rounded">POST https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints</code>)
-                            using scope <code
-                                class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded break-all">https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly</code>.
-                        </p>
-                        <p class="text-slate-400">Pause/Resume events recorded during your session are included so
-                            Google Health calculates your exact active duration.</p>
-                    </div>
-
-                    <!-- OAuth Client ID Input -->
+                    <!-- Shared Setting: OAuth Client ID -->
                     <div class="space-y-2">
                         <label class="block text-xs font-medium text-slate-300">Google Cloud OAuth 2.0 Client ID</label>
                         <div class="flex flex-col sm:flex-row gap-2">
@@ -533,42 +518,146 @@
                                 class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white transition-colors">Save
                                 ID</button>
                         </div>
+                        <p class="text-[11px] text-slate-400">Health and Drive connect separately with isolated OAuth
+                            tokens so each API only receives its own required scope.</p>
                     </div>
 
-                    <!-- Connect & Auto-sync -->
-                    <div
-                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-slate-700/50">
-                        <div>
-                            <div class="text-sm font-semibold text-white">Auto-save to Google Health</div>
-                            <div class="text-xs text-slate-400">Automatically push workouts when you press Finish</div>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="gh-auto-sync" onchange="toggleGHAutoSync(this.checked)"
-                                class="sr-only peer">
-                            <div
-                                class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500">
+                    <!-- Child Integration Sections -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+
+                        <!-- Child 1: Google Health Integration -->
+                        <div
+                            class="bg-slate-900/70 rounded-2xl p-5 border border-sky-500/30 flex flex-col justify-between space-y-5">
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                                            <i class="fa-solid fa-heart-pulse text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-base font-bold text-white">Google Health</h4>
+                                            <p class="text-[11px] text-slate-400">Session timeline &amp; active duration
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span id="gh-connection-badge"
+                                        class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                        Not Connected
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Writes completed workouts to <code
+                                        class="text-sky-300 bg-slate-800 px-1 py-0.5 rounded">POST /v4/users/me/dataTypes/exercise/dataPoints</code>
+                                    with pause/resume events.
+                                </p>
+
+                                <div class="flex items-center justify-between gap-3 py-2 border-y border-slate-800">
+                                    <div>
+                                        <div class="text-xs font-semibold text-white">Auto-save to Google Health</div>
+                                        <div class="text-[11px] text-slate-400">Push sessions when you press Finish
+                                        </div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                        <input type="checkbox" id="gh-auto-sync"
+                                            onchange="toggleGHAutoSync(this.checked)" class="sr-only peer">
+                                        <div
+                                            class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500">
+                                        </div>
+                                    </label>
+                                </div>
                             </div>
-                        </label>
-                    </div>
 
-                    <div class="flex flex-wrap gap-3 pt-1">
-                        <button onclick="connectGoogleAccount()" id="gh-connect-btn"
-                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-sky-500/20">
-                            <i class="fa-brands fa-google"></i> Connect Google Account
-                        </button>
-                        <button onclick="syncAllPendingWorkouts()" id="gh-sync-all-btn"
-                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
-                            <i class="fa-solid fa-arrows-rotate text-emerald-400"></i>
-                            <span>Sync All Pending (<span id="pending-sync-count">0</span>)</span>
-                        </button>
-                        <button onclick="openPayloadPreviewModal()"
-                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-slate-200 transition-colors">
-                            <i class="fa-solid fa-code text-sky-400"></i> Preview / Export JSON Payload
-                        </button>
+                            <div class="space-y-2.5 pt-1">
+                                <button onclick="connectGoogleHealth()" id="gh-connect-btn"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-sky-500/15">
+                                    <i class="fa-solid fa-heart-pulse"></i> Connect Google Health
+                                </button>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="syncAllPendingWorkouts()" id="gh-sync-all-btn"
+                                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition-colors">
+                                        <i class="fa-solid fa-arrows-rotate text-emerald-400"></i>
+                                        <span>Sync (<span id="pending-sync-count">0</span>)</span>
+                                    </button>
+                                    <button onclick="openPayloadPreviewModal()"
+                                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+                                        <i class="fa-solid fa-code text-sky-400"></i>
+                                        <span>Payload JSON</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Child 2: Google Drive Backup Integration -->
+                        <div
+                            class="bg-slate-900/70 rounded-2xl p-5 border border-emerald-500/30 flex flex-col justify-between space-y-5">
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                            <i class="fa-brands fa-google-drive text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-base font-bold text-white">Google Drive Backup</h4>
+                                            <p class="text-[11px] text-slate-400">Full sets, reps, weights &amp;
+                                                routines</p>
+                                        </div>
+                                    </div>
+                                    <span id="drive-connection-badge"
+                                        class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                        Not Connected
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Stores your complete IronLog database in <code
+                                        class="text-emerald-300 bg-slate-800 px-1 py-0.5 rounded">ironlog-backup.json</code>
+                                    using the restricted <code
+                                        class="text-slate-300 bg-slate-800 px-1 py-0.5 rounded">drive.file</code> scope.
+                                </p>
+
+                                <div class="flex items-center justify-between gap-3 py-2 border-y border-slate-800">
+                                    <div>
+                                        <div class="text-xs font-semibold text-white">Auto-backup after workouts</div>
+                                        <div class="text-[11px] text-slate-400" id="drive-last-backup">No Drive backup
+                                            yet</div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                        <input type="checkbox" id="drive-auto-backup"
+                                            onchange="toggleDriveAutoBackup(this.checked)" class="sr-only peer">
+                                        <div
+                                            class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500">
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 pt-1">
+                                <button onclick="connectGoogleDrive()" id="drive-connect-btn"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-emerald-500/15">
+                                    <i class="fa-brands fa-google-drive"></i> Connect Google Drive
+                                </button>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="manualDriveBackup()"
+                                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition-colors">
+                                        <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i>
+                                        <span>Backup Now</span>
+                                    </button>
+                                    <button onclick="manualDriveRestore()"
+                                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+                                        <i class="fa-solid fa-cloud-arrow-down text-sky-400"></i>
+                                        <span>Restore</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-                <!-- General Settings & Data Management -->
+                <!-- General Settings & Local Data Management -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700/60 space-y-5">
                         <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -600,18 +689,18 @@
 
                     <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700/60 space-y-4">
                         <h3 class="text-base font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-database text-purple-400"></i> Backup &amp; Reset
+                            <i class="fa-solid fa-database text-purple-400"></i> Local Backup &amp; Reset
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">All workouts, routines, and PRs are saved
-                            locally in your browser. Export a full JSON backup anytime.</p>
+                            locally in your browser. Export a manual JSON copy anytime.</p>
                         <div class="flex flex-col sm:flex-row gap-3">
                             <button onclick="exportData()"
                                 class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
-                                <i class="fa-solid fa-download text-emerald-400"></i> Export Backup
+                                <i class="fa-solid fa-download text-emerald-400"></i> Export JSON
                             </button>
                             <label
                                 class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors cursor-pointer">
-                                <i class="fa-solid fa-upload text-sky-400"></i> Import Backup
+                                <i class="fa-solid fa-upload text-sky-400"></i> Import JSON
                                 <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                             </label>
                         </div>
@@ -845,94 +934,13 @@
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
         const STORAGE_KEY = 'ironlog_google_health_v2';
+        const GH_TOKEN_STORAGE_KEY = 'ironlog_gh_token';
+        const DRIVE_TOKEN_STORAGE_KEY = 'ironlog_drive_token';
         const GH_API_ENDPOINT = 'https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints';
         const GH_SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly';
         const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
-
-        function requestGoogleToken(scope, onToken) {
-            const clientId = document.getElementById('gh-client-id').value.trim() || state.ghClientId;
-            const tokenClient = google.accounts.oauth2.initTokenClient({
-                client_id: clientId,
-                scope,
-                callback: (resp) => {
-                    if (resp && resp.access_token) {
-                        onToken(resp.access_token, resp.expires_in || 3600);
-                    }
-                }
-            });
-            tokenClient.requestAccessToken({prompt: 'consent'});
-        }
-        const KG_TO_LBS = 2.20462;
-
         const DRIVE_BACKUP_NAME = 'ironlog-backup.json';
-
-        // 1. Find the existing backup file ID in Google Drive (if any)
-        async function findDriveBackupFileId(accessToken) {
-            const q = encodeURIComponent(`name='${DRIVE_BACKUP_NAME}' and trashed=false`);
-            const res = await fetch(
-                `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&spaces=drive`,
-                {headers: {Authorization: `Bearer ${accessToken}`}}
-            );
-            if (!res.ok) throw new Error('Failed to search Google Drive');
-            const data = await res.json();
-            return data.files && data.files.length > 0 ? data.files[0].id : null;
-        }
-
-        // 2. Save (create or overwrite) the full IronLog backup to Google Drive
-        async function saveBackupToDrive(accessToken, appStateObject) {
-            const fileId = await findDriveBackupFileId(accessToken);
-            const jsonBlob = new Blob([JSON.stringify(appStateObject, null, 2)], {
-                type: 'application/json'
-            });
-
-            if (fileId) {
-                // Overwrite existing backup file
-                const res = await fetch(
-                    `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,
-                    {
-                        method: 'PATCH',
-                        headers: {
-                            Authorization: `Bearer ${accessToken}`,
-                            'Content-Type': 'application/json'
-                        },
-                        body: jsonBlob
-                    }
-                );
-                if (!res.ok) throw new Error('Failed to update Drive backup');
-                return fileId;
-            } else {
-                // Create the backup file for the first time using multipart upload
-                const metadata = {name: DRIVE_BACKUP_NAME, mimeType: 'application/json'};
-                const form = new FormData();
-                form.append('metadata', new Blob([JSON.stringify(metadata)], {type: 'application/json'}));
-                form.append('file', jsonBlob);
-
-                const res = await fetch(
-                    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
-                    {
-                        method: 'POST',
-                        headers: {Authorization: `Bearer ${accessToken}`},
-                        body: form
-                    }
-                );
-                if (!res.ok) throw new Error('Failed to create Drive backup');
-                const created = await res.json();
-                return created.id;
-            }
-        }
-
-        // 3. Load the backup from Google Drive on login
-        async function loadBackupFromDrive(accessToken) {
-            const fileId = await findDriveBackupFileId(accessToken);
-            if (!fileId) return null; // No backup exists yet
-
-            const res = await fetch(
-                `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
-                {headers: {Authorization: `Bearer ${accessToken}`}}
-            );
-            if (!res.ok) throw new Error('Failed to download Drive backup');
-            return await res.json();
-        }
+        const KG_TO_LBS = 2.20462;
 
         // Pre-populated Exercise Library
         const DEFAULT_EXERCISES = [
@@ -997,19 +1005,14 @@
             defaultRest: 90,
             ghClientId: '',
             ghAutoSync: false,
+            driveAutoBackup: true,
             lastUpdated: null,
+            lastDriveBackupAt: null,
             exercises: [...DEFAULT_EXERCISES],
             routines: [...DEFAULT_ROUTINES],
             history: [],
             activeWorkout: null
         };
-
-        function saveState() {
-            state.lastUpdated = new Date().toISOString();
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {console.error('Failed to save state:', e);}
-        }
 
         // Runtime variables
         let ghAccessToken = null;
@@ -1026,56 +1029,173 @@
         let chartMetric = 'maxWeight';
         let lastFinishedWorkoutId = null;
 
-        // Token
-        const GH_TOKEN_STORAGE_KEY = 'ironlog_gh_token';
-
-        function saveGHToken(accessToken, expiresInSec = 3600) {
-            ghAccessToken = accessToken;
+        // ==================== TOKEN STORAGE (ISOLATED) ====================
+        function saveToken(storageKey, accessToken, expiresInSec = 3600) {
             const expiresAt = Date.now() + Number(expiresInSec) * 1000;
             try {
-                localStorage.setItem(GH_TOKEN_STORAGE_KEY, JSON.stringify({
-                    token: accessToken,
-                    expiresAt
-                }));
+                localStorage.setItem(storageKey, JSON.stringify({token: accessToken, expiresAt}));
             } catch (e) {
-                console.warn('Could not save Google Health token:', e);
+                console.warn(`Could not save token (${storageKey}):`, e);
             }
         }
 
-        function loadGHToken() {
+        function loadToken(storageKey) {
             try {
-                const raw = localStorage.getItem(GH_TOKEN_STORAGE_KEY);
+                const raw = localStorage.getItem(storageKey);
                 if (!raw) return null;
                 const data = JSON.parse(raw);
-                // Treat token as expired 60 seconds early to avoid mid-request 401s
                 if (!data?.token || !data?.expiresAt || Date.now() >= data.expiresAt - 60000) {
-                    localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+                    localStorage.removeItem(storageKey);
                     return null;
                 }
-                ghAccessToken = data.token;
                 return data.token;
             } catch {
-                localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+                localStorage.removeItem(storageKey);
                 return null;
             }
         }
 
+        function saveGHToken(accessToken, expiresInSec = 3600) {
+            ghAccessToken = accessToken;
+            saveToken(GH_TOKEN_STORAGE_KEY, accessToken, expiresInSec);
+        }
+        function loadGHToken() {
+            ghAccessToken = loadToken(GH_TOKEN_STORAGE_KEY);
+            return ghAccessToken;
+        }
         function clearGHToken() {
             ghAccessToken = null;
-            try {
-                localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
-            } catch { }
+            try {localStorage.removeItem(GH_TOKEN_STORAGE_KEY);} catch { }
         }
 
-        // Initialization
+        function saveDriveToken(accessToken, expiresInSec = 3600) {
+            driveAccessToken = accessToken;
+            saveToken(DRIVE_TOKEN_STORAGE_KEY, accessToken, expiresInSec);
+        }
+        function loadDriveToken() {
+            driveAccessToken = loadToken(DRIVE_TOKEN_STORAGE_KEY);
+            return driveAccessToken;
+        }
+        function clearDriveToken() {
+            driveAccessToken = null;
+            try {localStorage.removeItem(DRIVE_TOKEN_STORAGE_KEY);} catch { }
+        }
+
+        // ==================== SHARED OAUTH HELPER ====================
+        function requestGoogleToken(scope, onToken) {
+            const clientId = document.getElementById('gh-client-id').value.trim() || state.ghClientId;
+            if (!clientId) {
+                showToast('Enter and save your Google Cloud OAuth Client ID first', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+            if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+                showToast('Google Identity Services script still loading — try again in a moment', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+            try {
+                const tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: clientId,
+                    scope,
+                    callback: (resp) => {
+                        if (resp && resp.access_token) {
+                            onToken(resp.access_token, resp.expires_in || 3600);
+                        }
+                    }
+                });
+                tokenClient.requestAccessToken({prompt: 'consent'});
+            } catch (e) {
+                console.error(e);
+                showToast('OAuth failed — check your Client ID & authorised origin', 'fa-circle-exclamation', 'text-rose-400');
+            }
+        }
+
+        // ==================== GOOGLE DRIVE API HELPERS ====================
+        async function findDriveBackupFileId(accessToken) {
+            const q = encodeURIComponent(`name='${DRIVE_BACKUP_NAME}' and trashed=false`);
+            const res = await fetch(
+                `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&spaces=drive`,
+                {headers: {Authorization: `Bearer ${accessToken}`}}
+            );
+            if (res.status === 401) {
+                clearDriveToken();
+                updateIntegrationsUI();
+                throw new Error('Drive session expired — please reconnect Google Drive');
+            }
+            if (!res.ok) throw new Error(`HTTP ${res.status} searching Google Drive`);
+            const data = await res.json();
+            return data.files && data.files.length > 0 ? data.files[0].id : null;
+        }
+
+        async function saveBackupToDrive(accessToken, appStateObject) {
+            const fileId = await findDriveBackupFileId(accessToken);
+            const jsonBlob = new Blob([JSON.stringify(appStateObject, null, 2)], {
+                type: 'application/json'
+            });
+
+            if (fileId) {
+                const res = await fetch(
+                    `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            Authorization: `Bearer ${accessToken}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: jsonBlob
+                    }
+                );
+                if (!res.ok) throw new Error(`HTTP ${res.status} updating Drive backup`);
+                state.lastDriveBackupAt = new Date().toISOString();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                updateIntegrationsUI();
+                return fileId;
+            } else {
+                const metadata = {name: DRIVE_BACKUP_NAME, mimeType: 'application/json'};
+                const form = new FormData();
+                form.append('metadata', new Blob([JSON.stringify(metadata)], {type: 'application/json'}));
+                form.append('file', jsonBlob);
+
+                const res = await fetch(
+                    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+                    {
+                        method: 'POST',
+                        headers: {Authorization: `Bearer ${accessToken}`},
+                        body: form
+                    }
+                );
+                if (!res.ok) throw new Error(`HTTP ${res.status} creating Drive backup`);
+                const created = await res.json();
+                state.lastDriveBackupAt = new Date().toISOString();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                updateIntegrationsUI();
+                return created.id;
+            }
+        }
+
+        async function loadBackupFromDrive(accessToken) {
+            const fileId = await findDriveBackupFileId(accessToken);
+            if (!fileId) return null;
+
+            const res = await fetch(
+                `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+                {headers: {Authorization: `Bearer ${accessToken}`}}
+            );
+            if (!res.ok) throw new Error(`HTTP ${res.status} downloading Drive backup`);
+            return await res.json();
+        }
+
+        // ==================== INITIALIZATION ====================
         function init() {
             loadState();
             loadGHToken();
+            loadDriveToken();
             updateUnitUI();
-            updateGHUI();
+            updateIntegrationsUI();
+
             document.getElementById('settings-default-rest').value = state.defaultRest;
             document.getElementById('gh-client-id').value = state.ghClientId || '';
             document.getElementById('gh-auto-sync').checked = !!state.ghAutoSync;
+            document.getElementById('drive-auto-backup').checked = state.driveAutoBackup !== false;
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -1104,6 +1224,7 @@
         }
 
         function saveState() {
+            state.lastUpdated = new Date().toISOString();
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {console.error('Failed to save state:', e);}
@@ -1167,7 +1288,7 @@
                 renderOverloadView();
                 renderHistoryLog();
             }
-            if (viewName === 'settings') updateGHUI();
+            if (viewName === 'settings') updateIntegrationsUI();
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
@@ -1182,102 +1303,163 @@
             return [];
         }
 
-        // ==================== GOOGLE HEALTH SYNC ====================
+        // ==================== INTEGRATIONS UI & ACTIONS ====================
+        function saveGHClientId() {
+            state.ghClientId = document.getElementById('gh-client-id').value.trim();
+            saveState();
+            updateIntegrationsUI();
+            showToast('Google Cloud Client ID saved');
+        }
 
         function toggleGHAutoSync(checked) {
             state.ghAutoSync = checked;
             saveState();
-            showToast(checked ? 'Auto-save to Google Health enabled' : 'Auto-save disabled');
-        }
-        function saveGHClientId() {
-            state.ghClientId = document.getElementById('gh-client-id').value.trim();
-            saveState();
-            updateGHUI();
-            showToast('Google Cloud Client ID saved');
+            showToast(checked ? 'Auto-save to Google Health enabled' : 'Google Health auto-save disabled');
         }
 
-        function updateGHUI() {
+        function toggleDriveAutoBackup(checked) {
+            state.driveAutoBackup = checked;
+            saveState();
+            showToast(checked ? 'Auto-backup to Google Drive enabled' : 'Google Drive auto-backup disabled');
+        }
+
+        function updateIntegrationsUI() {
+            // Google Health UI
             const pendingCount = state.history.filter(w => !w.ghSynced).length;
             const pendingEl = document.getElementById('pending-sync-count');
             if (pendingEl) pendingEl.textContent = pendingCount;
 
-            const badge = document.getElementById('gh-connection-badge');
-            const dot = document.getElementById('sidebar-gh-dot');
-            const sideStatus = document.getElementById('sidebar-gh-status');
-            const connectBtn = document.getElementById('gh-connect-btn');
+            const ghBadge = document.getElementById('gh-connection-badge');
+            const ghDot = document.getElementById('sidebar-gh-dot');
+            const ghBtn = document.getElementById('gh-connect-btn');
 
             if (ghAccessToken) {
-                badge.className = 'self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-                badge.textContent = 'Connected (Live OAuth)';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                sideStatus.textContent = 'Live Connected';
-                connectBtn.innerHTML = '<i class="fa-solid fa-check"></i> Google Account Connected';
+                ghBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                ghBadge.textContent = 'Connected';
+                ghDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                ghBtn.innerHTML = '<i class="fa-solid fa-check"></i> Google Health Connected';
             } else {
-                badge.className = 'self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
-                badge.textContent = 'Not Connected';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                sideStatus.textContent = 'Not Connected';
-                connectBtn.innerHTML = '<i class="fa-brands fa-google"></i> Connect Google Account';
+                ghBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                ghBadge.textContent = 'Not Connected';
+                ghDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                ghBtn.innerHTML = '<i class="fa-solid fa-heart-pulse"></i> Connect Google Health';
+            }
+
+            // Google Drive UI
+            const driveBadge = document.getElementById('drive-connection-badge');
+            const driveDot = document.getElementById('sidebar-drive-dot');
+            const driveBtn = document.getElementById('drive-connect-btn');
+            const driveLastEl = document.getElementById('drive-last-backup');
+
+            if (driveAccessToken) {
+                driveBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                driveBadge.textContent = 'Connected';
+                driveDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                driveBtn.innerHTML = '<i class="fa-solid fa-check"></i> Google Drive Connected';
+            } else {
+                driveBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                driveBadge.textContent = 'Not Connected';
+                driveDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                driveBtn.innerHTML = '<i class="fa-brands fa-google-drive"></i> Connect Google Drive';
+            }
+
+            if (driveLastEl) {
+                driveLastEl.textContent = state.lastDriveBackupAt
+                    ? `Last backup: ${new Date(state.lastDriveBackupAt).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}`
+                    : 'No Drive backup yet';
             }
         }
 
-        function connectGoogleAccount() {
-            const clientId = document.getElementById('gh-client-id').value.trim() || state.ghClientId;
-            if (!clientId) {
-                showToast('Enter a Google Cloud OAuth Client ID first (or use Demo Mode)', 'fa-circle-exclamation', 'text-amber-400');
-                return;
-            }
-            if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
-                showToast('Google Identity Services script still loading — try again in a moment', 'fa-circle-exclamation', 'text-amber-400');
+        function connectGoogleHealth() {
+            requestGoogleToken(GH_SCOPE, (accessToken, expiresIn) => {
+                saveGHToken(accessToken, expiresIn);
+                updateIntegrationsUI();
+                showToast('Connected to Google Health!');
+            });
+        }
+
+        function connectGoogleDrive() {
+            requestGoogleToken(DRIVE_SCOPE, async (accessToken, expiresIn) => {
+                saveDriveToken(accessToken, expiresIn);
+                updateIntegrationsUI();
+                showToast('Connected to Google Drive!');
+
+                try {
+                    const remoteData = await loadBackupFromDrive(driveAccessToken);
+                    if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
+                        const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
+                        const localTime = Date.parse(state.lastUpdated || 0) || 0;
+
+                        if (remoteTime > localTime) {
+                            state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                            updateUnitUI();
+                            updateIntegrationsUI();
+                            renderDashboard();
+                            renderRoutines();
+                            renderHistoryLog();
+                            showToast('Restored newer backup from Google Drive');
+                        } else if (localTime > remoteTime) {
+                            await saveBackupToDrive(driveAccessToken, state);
+                            showToast('Synced local data to Google Drive');
+                        }
+                    } else if (state.history.length > 0) {
+                        await saveBackupToDrive(driveAccessToken, state);
+                        showToast('Created initial Google Drive backup');
+                    }
+                } catch (err) {
+                    console.warn('Drive sync on connect failed:', err);
+                    showToast(`Drive sync error: ${err.message}`, 'fa-circle-exclamation', 'text-amber-400');
+                }
+            });
+        }
+
+        async function manualDriveBackup() {
+            if (!driveAccessToken) {
+                showToast('Connect Google Drive first', 'fa-circle-exclamation', 'text-amber-400');
                 return;
             }
             try {
-                const tokenClient = google.accounts.oauth2.initTokenClient({
-                    client_id: clientId,
-                    scope: GH_SCOPE,
-                    callback: async (resp) => {
-                        if (resp && resp.access_token) {
-                            saveGHToken(resp.access_token, resp.expires_in || 3600);
-                            updateGHUI();
-                            showToast('Connected to Google Health!');
-
-                            requestGoogleToken(DRIVE_SCOPE, async (driveToken) => {
-                                driveAccessToken = driveToken;
-                                try {
-                                    const remoteData = await loadBackupFromDrive(driveAccessToken);
-                                    if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
-                                        const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
-                                        const localTime = Date.parse(state.lastUpdated || 0) || 0;
-
-                                        if (remoteTime > localTime) {
-                                            state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
-                                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                                            updateUnitUI();
-                                            updateGHUI();
-                                            renderDashboard();
-                                            renderRoutines();
-                                            renderHistoryLog();
-                                            showToast('Restored backup from Google Drive');
-                                        } else if (localTime > remoteTime) {
-                                            await saveBackupToDrive(driveAccessToken, state);
-                                        }
-                                    }
-                                } catch (err) {
-                                    console.warn('Drive restore failed:', err);
-                                }
-                            });
-                        }
-                    }
-                });
-                tokenClient.requestAccessToken({prompt: 'consent'});
-            } catch (e) {
-                console.error(e);
-                showToast('OAuth failed — check your Client ID & authorised origin', 'fa-circle-exclamation', 'text-rose-400');
+                await saveBackupToDrive(driveAccessToken, state);
+                showToast('Backup saved to Google Drive!');
+            } catch (err) {
+                console.error(err);
+                showToast(`Drive backup failed: ${err.message}`, 'fa-circle-exclamation', 'text-rose-400');
             }
         }
 
-        // Build exact Google Health API v4 Exercise DataPoint payload
+        async function manualDriveRestore() {
+            if (!driveAccessToken) {
+                showToast('Connect Google Drive first', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+            try {
+                const remoteData = await loadBackupFromDrive(driveAccessToken);
+                if (!remoteData || !Array.isArray(remoteData.history) || !Array.isArray(remoteData.routines)) {
+                    showToast('No valid backup found in Google Drive', 'fa-circle-exclamation', 'text-amber-400');
+                    return;
+                }
+                openConfirmModal(
+                    'Restore from Google Drive?',
+                    'This will replace your current local workouts and routines with the backup stored in Google Drive.',
+                    () => {
+                        state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        updateUnitUI();
+                        updateIntegrationsUI();
+                        renderDashboard();
+                        renderRoutines();
+                        renderHistoryLog();
+                        showToast('Restored backup from Google Drive!');
+                    }
+                );
+            } catch (err) {
+                console.error(err);
+                showToast(`Drive restore failed: ${err.message}`, 'fa-circle-exclamation', 'text-rose-400');
+            }
+        }
 
+        // ==================== GOOGLE HEALTH API v4 SYNC ====================
         function buildGoogleHealthPayload(workout) {
             const start = new Date(workout.startTime || workout.date);
             const end = new Date(start.getTime() + (workout.durationSec || 0) * 1000);
@@ -1322,7 +1504,6 @@
             return payload;
         }
 
-
         async function pushWorkoutToGoogleHealth(workoutId) {
             const w = state.history.find(x => x.id === workoutId);
             if (!w) return false;
@@ -1342,8 +1523,8 @@
                     if (!res.ok) {
                         if (res.status === 401) {
                             clearGHToken();
-                            updateGHUI();
-                            throw new Error('Session expired — please reconnect Google Account');
+                            updateIntegrationsUI();
+                            throw new Error('Session expired — please reconnect Google Health');
                         }
                         let detail = '';
                         try {
@@ -1358,7 +1539,7 @@
                     w.ghSynced = true;
                     w.ghSyncedAt = new Date().toISOString();
                     saveState();
-                    updateGHUI();
+                    updateIntegrationsUI();
                     renderDashboard();
                     renderHistoryLog();
                     showToast(`"${w.name}" saved to Google Health!`, 'fa-heart-pulse', 'text-emerald-400');
@@ -1369,7 +1550,7 @@
                     return false;
                 }
             } else {
-                showToast('Connect Google Account in Settings', 'fa-circle-exclamation', 'text-amber-400');
+                showToast('Connect Google Health in Settings first', 'fa-circle-exclamation', 'text-amber-400');
                 return false;
             }
         }
@@ -1820,11 +2001,10 @@
             lastFinishedWorkoutId = record.id;
             state.activeWorkout = null;
             if (elapsedInterval) clearInterval(elapsedInterval);
-            stopRestTimer();
-            updateActiveIndicators(false);
-            saveState();
+            stopRestTimer(); updateActiveIndicators(false); saveState();
 
-            if (driveAccessToken) {
+            // Auto-backup to Google Drive (non-blocking)
+            if (state.driveAutoBackup && driveAccessToken) {
                 saveBackupToDrive(driveAccessToken, state).catch((err) => {
                     console.warn('Drive auto-backup failed:', err);
                 });
@@ -2189,7 +2369,7 @@
         function confirmDeleteWorkout(id) {
             openConfirmModal('Delete Workout?', 'This workout will be removed from your local history.', () => {
                 state.history = state.history.filter(w => w.id !== id);
-                saveState(); updateGHUI(); renderHistoryLog(); renderDashboard(); showToast('Workout deleted');
+                saveState(); updateIntegrationsUI(); renderHistoryLog(); renderDashboard(); showToast('Workout deleted');
             });
         }
 
@@ -2204,7 +2384,7 @@
             return prs;
         }
 
-        // ==================== BACKUP & RESET ====================
+        // ==================== LOCAL BACKUP & RESET ====================
         function exportData() {
             const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
             const url = URL.createObjectURL(blob);
@@ -2219,7 +2399,7 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed && Array.isArray(parsed.history) && Array.isArray(parsed.routines)) {
-                        state = {...state, ...parsed}; saveState(); updateUnitUI(); updateGHUI(); renderDashboard();
+                        state = {...state, ...parsed}; saveState(); updateUnitUI(); updateIntegrationsUI(); renderDashboard();
                         showToast('Backup imported!');
                     } else showToast('Invalid backup file', 'fa-circle-exclamation', 'text-rose-400');
                 } catch {showToast('Failed to read JSON file', 'fa-circle-exclamation', 'text-rose-400');}
@@ -2229,12 +2409,15 @@
         function confirmClearAllData() {
             openConfirmModal('Reset All Data?', 'This clears all local workouts, routines, and settings.', () => {
                 localStorage.removeItem(STORAGE_KEY);
+                clearGHToken();
+                clearDriveToken();
                 state = {
-                    unit: 'kg', defaultRest: 90, ghClientId: '', ghAutoSync: false,
+                    unit: 'kg', defaultRest: 90, ghClientId: '', ghAutoSync: false, driveAutoBackup: true,
+                    lastUpdated: null, lastDriveBackupAt: null,
                     exercises: [...DEFAULT_EXERCISES], routines: [...DEFAULT_ROUTINES], history: [], activeWorkout: null
                 };
                 if (elapsedInterval) clearInterval(elapsedInterval);
-                stopRestTimer(); updateActiveIndicators(false); updateUnitUI(); updateGHUI();
+                stopRestTimer(); updateActiveIndicators(false); updateUnitUI(); updateIntegrationsUI();
                 switchView('dashboard'); showToast('All data reset');
             });
         }
