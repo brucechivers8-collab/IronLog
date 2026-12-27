@@ -63,6 +63,7 @@
 
         input[type=number] {
             -moz-appearance: textfield;
+            appearance: textfield;
         }
 
         .view-section {
@@ -1228,8 +1229,10 @@
             const start = new Date(workout.startTime || workout.date);
             const end = new Date(start.getTime() + (workout.durationSec || 0) * 1000);
             const activeSec = workout.activeDurationSec || workout.durationSec || 0;
-            const toUtcOffset = (d) =& gt; `${-d.getTimezoneOffset() * 60}s`;
-            const summaryText = workout.exercises.map(ex =& gt; {
+            function toUtcOffset(d) {
+                return `${-d.getTimezoneOffset() * 60}s`;
+            }
+            const summaryText = workout.exercises.map(function (ex) {
                 const name = getExerciseById(ex.exerciseId).name;
                 return `${name}: ${ex.sets.length} sets`;
             }).join(' | ');
@@ -1252,7 +1255,7 @@
                     notes: `${workout.notes ? workout.notes + ' — ' : ''}Logged in IronLog (${Math.round(workout.volumeKg || 0)} kg total volume). ${summaryText}`
                 }
             };
-            const events = (workout.pauseEvents || []).map(ev =& gt; {
+            const events = (workout.pauseEvents || []).map(function (ev) {
                 const evDate = new Date(ev.timestamp);
                 return {
                     eventTime: evDate.toISOString(),
@@ -1260,11 +1263,12 @@
                     exerciseEventType: ev.type
                 };
             });
-            if (events.length & gt; 0) {
+            if (events.length) {
                 payload.exercise.exerciseEvents = events;
             }
             return payload;
         }
+
 
         async function pushWorkoutToGoogleHealth(workoutId) {
             const w = state.history.find(x => x.id === workoutId);
