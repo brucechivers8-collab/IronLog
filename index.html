@@ -369,8 +369,8 @@
                             </div>
                         </div>
                         <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-2.5">
-                            <div id="rest-timer-bar"
-                                class="h-full bg-amber-400 transition-all duration-1000 ease-linear" style="width: 0%;">
+                            <div id="rest-timer-bar" class="h-full bg-amber-400 transition-all duration-300 ease-linear"
+                                style="width: 0%;">
                             </div>
                         </div>
                     </div>
@@ -673,6 +673,19 @@
                                 <option value="180">180 sec</option>
                             </select>
                         </div>
+                        <div class="flex items-center justify-between py-2 border-t border-slate-700/50 pt-4">
+                            <div>
+                                <div class="text-sm font-medium text-white">Keep Screen Awake</div>
+                                <div class="text-xs text-slate-400">Prevent screen lock during active workouts</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="settings-wake-lock"
+                                    onchange="toggleKeepScreenAwake(this.checked)" class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500">
+                                </div>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700/60 space-y-4">
@@ -936,6 +949,7 @@
         const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
         const DRIVE_BACKUP_NAME = 'ironlog-backup.json';
         const KG_TO_LBS = 2.20462;
+        const REST_TIMER_STORAGE_KEY = 'ironlog_rest_timer';
 
         // Pre-populated Exercise Library
         const DEFAULT_EXERCISES = [
@@ -998,6 +1012,7 @@
         let state = {
             unit: 'kg',
             defaultRest: 90,
+            keepScreenAwake: true,
             ghClientId: '',
             ghAutoSync: true,
             driveAutoBackup: true,
@@ -1207,6 +1222,8 @@
             document.getElementById('gh-client-id').value = state.ghClientId || '';
             document.getElementById('gh-auto-sync').checked = state.ghAutoSync !== false;
             document.getElementById('drive-auto-backup').checked = state.driveAutoBackup !== false;
+            document.getElementById('settings-wake-lock').checked = true;
+            syncWakeLock();
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -1221,6 +1238,8 @@
                 startElapsedTicker();
                 updateActiveIndicators(true);
             }
+            restoreRestTimer();
+            syncWakeLock();
             switchView('dashboard');
         }
 
@@ -1714,11 +1733,20 @@
             };
             saveState();
             startElapsedTicker();
+            syncWakeLock();
             updateActiveIndicators(true);
             switchView('workout');
         }
 
         function startRoutine(routineId) {
+            if (state.activeWorkout) {
+                openConfirmModal('Replace Active Workout?', 'Starting this routine will discard your current session.', () => {
+                    stopRestTimer();
+                    state.activeWorkout = null;
+                    startRoutine(routineId);
+                });
+                return;
+            }
             const routine = state.routines.find(r => r.id === routineId);
             if (!routine) return;
             state.activeWorkout = {
@@ -1745,6 +1773,7 @@
             };
             saveState();
             startElapsedTicker();
+            syncWakeLock();
             updateActiveIndicators(true);
             switchView('workout');
         }
@@ -1926,38 +1955,158 @@
         }
 
         // Rest Timer with +/- 15s and Skip
+        let restEndTime = 0;
+        let audioCtx = null;
+
+        function playRestChime() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                // Two short beeps (880Hz then 1175Hz)
+                [0, 0.22].forEach((delay, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = i === 0 ? 880 : 1175;
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.18);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + delay);
+                    osc.stop(audioCtx.currentTime + delay + 0.2);
+                });
+            } catch (e) {
+                console.warn('Audio chime blocked:', e);
+            }
+        }
+
+        function notifyRestComplete() {
+            playRestChime();
+            if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
+            showToast('Rest complete — next set!');
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                    navigator.serviceWorker.ready.then((reg) => {
+                        reg.showNotification('Rest Complete', {
+                            body: 'Time for your next set!',
+                            icon: './icon-192.png',
+                            vibrate: [200, 100, 200],
+                            tag: 'ironlog-rest'
+                        });
+                    });
+                } else {
+                    new Notification('Rest Complete', {body: 'Time for your next set!'});
+                }
+            }
+        }
+
+
+        function saveRestTimerState() {
+            try {
+                if (restEndTime > Date.now()) {
+                    localStorage.setItem(REST_TIMER_STORAGE_KEY, JSON.stringify({
+                        endTime: restEndTime,
+                        total: restTotal
+                    }));
+                } else {
+                    localStorage.removeItem(REST_TIMER_STORAGE_KEY);
+                }
+            } catch (e) {
+                console.warn('Could not save rest timer:', e);
+            }
+        }
+
+        function restoreRestTimer() {
+            try {
+                const raw = localStorage.getItem(REST_TIMER_STORAGE_KEY);
+                if (!raw) return;
+                const {endTime, total} = JSON.parse(raw);
+
+                // Clear quietly if no workout is active or timer already expired
+                if (!state.activeWorkout || !endTime || endTime <= Date.now()) {
+                    localStorage.removeItem(REST_TIMER_STORAGE_KEY);
+                    return;
+                }
+
+                restTotal = total || Math.ceil((endTime - Date.now()) / 1000);
+                restEndTime = endTime;
+                restRemaining = Math.ceil((restEndTime - Date.now()) / 1000);
+
+                document.getElementById('rest-stop-btn').classList.remove('hidden');
+                document.getElementById('rest-minus-btn').classList.remove('hidden');
+                document.getElementById('rest-plus-btn').classList.remove('hidden');
+                updateRestUI();
+
+                if (restInterval) clearInterval(restInterval);
+                restInterval = setInterval(tickRestTimer, 250);
+            } catch {
+                localStorage.removeItem(REST_TIMER_STORAGE_KEY);
+            }
+        }
+
         function startRestTimer(seconds) {
             if (restInterval) clearInterval(restInterval);
+
+            // Unlock audio & request notification permission on user tap
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext && !audioCtx) audioCtx = new AudioContext();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+
             restTotal = seconds;
+            restEndTime = Date.now() + seconds * 1000;
+            saveRestTimerState();
             restRemaining = seconds;
+
             document.getElementById('rest-stop-btn').classList.remove('hidden');
             document.getElementById('rest-minus-btn').classList.remove('hidden');
             document.getElementById('rest-plus-btn').classList.remove('hidden');
             updateRestUI();
-            restInterval = setInterval(() => {
-                restRemaining--;
-                if (restRemaining <= 0) {
-                    stopRestTimer();
-                    showToast('Rest complete — next set!');
-                    return;
-                }
-                updateRestUI();
-            }, 1000);
+
+            restInterval = setInterval(tickRestTimer, 250);
         }
-        function adjustRestTimer(delta) {
-            restRemaining = Math.max(5, restRemaining + delta);
-            if (restRemaining > restTotal) restTotal = restRemaining;
+
+        function tickRestTimer() {
+            if (!restEndTime) return;
+            const msLeft = restEndTime - Date.now();
+            restRemaining = Math.max(0, Math.ceil(msLeft / 1000));
+
+            if (msLeft <= 0) {
+                stopRestTimer();
+                notifyRestComplete();
+                return;
+            }
             updateRestUI();
         }
+
+        function adjustRestTimer(delta) {
+            if (!restEndTime) return;
+            const newEnd = Math.max(Date.now() + 5000, restEndTime + delta * 1000);
+            restEndTime = newEnd;
+            restRemaining = Math.ceil((restEndTime - Date.now()) / 1000);
+            if (restRemaining > restTotal) restTotal = restRemaining;
+            saveRestTimerState();
+            updateRestUI();
+        }
+
         function stopRestTimer() {
             if (restInterval) clearInterval(restInterval);
-            restInterval = null; restRemaining = 0;
+            restInterval = null;
+            restEndTime = 0;
+            saveRestTimerState();
+            restRemaining = 0;
             document.getElementById('rest-timer-display').textContent = '00:00';
             document.getElementById('rest-timer-bar').style.width = '0%';
             document.getElementById('rest-stop-btn').classList.add('hidden');
             document.getElementById('rest-minus-btn').classList.add('hidden');
             document.getElementById('rest-plus-btn').classList.add('hidden');
         }
+
         function updateRestUI() {
             document.getElementById('rest-timer-display').textContent = formatTimer(restRemaining);
             const pct = restTotal > 0 ? ((restTotal - restRemaining) / restTotal) * 100 : 0;
@@ -1968,7 +2117,10 @@
             openConfirmModal('Discard Workout?', 'All logged sets in this session will be lost.', () => {
                 state.activeWorkout = null;
                 if (elapsedInterval) clearInterval(elapsedInterval);
-                stopRestTimer(); updateActiveIndicators(false); saveState();
+                stopRestTimer();
+                syncWakeLock();
+                updateActiveIndicators(false);
+                saveState();
                 switchView('dashboard'); showToast('Workout discarded', 'fa-trash-can', 'text-rose-400');
             });
         }
@@ -2024,7 +2176,10 @@
             state.history.unshift(record);
             state.activeWorkout = null;
             if (elapsedInterval) clearInterval(elapsedInterval);
-            stopRestTimer(); updateActiveIndicators(false); saveState();
+            stopRestTimer();
+            syncWakeLock();
+            updateActiveIndicators(false);
+            saveState();
 
             // Populate Summary Modal
             document.getElementById('summary-workout-name').textContent = record.name;
@@ -2476,6 +2631,45 @@
         }
 
         window.addEventListener('DOMContentLoaded', init);
+
+        let wakeLockSentinel = null;
+
+        async function syncWakeLock() {
+            if (!('wakeLock' in navigator)) return;
+            const shouldLock = Boolean(
+                state.keepScreenAwake &&
+                state.activeWorkout &&
+                !state.activeWorkout.isPaused &&
+                !document.hidden
+            );
+
+            try {
+                if (shouldLock && !wakeLockSentinel) {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    wakeLockSentinel.addEventListener('release', () => {wakeLockSentinel = null;});
+                } else if (!shouldLock && wakeLockSentinel) {
+                    await wakeLockSentinel.release();
+                    wakeLockSentinel = null;
+                }
+            } catch (err) {
+                console.warn('Wake Lock error:', err);
+            }
+        }
+
+        function toggleKeepScreenAwake(checked) {
+            state.keepScreenAwake = checked;
+            saveState();
+            syncWakeLock();
+            showToast(checked ? 'Screen will stay awake during workouts' : 'Screen wake lock disabled');
+        }
+
+        // Re-acquire wake lock automatically when returning to IronLog
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                if (restEndTime) tickRestTimer();
+                syncWakeLock();
+            }
+        });
     </script>
     <script>
         if ('serviceWorker' in navigator) {
