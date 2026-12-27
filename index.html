@@ -1068,51 +1068,62 @@
             };
         }
 
-        async function pushWorkoutToGoogleHealth(workoutId) {
-            const w = state.history.find(x => x.id === workoutId);
-            if (!w) return false;
-            const payload = buildGoogleHealthPayload(w);
+async function pushWorkoutToGoogleHealth(workoutId) {
+  const w = state.history.find(x => x.id === workoutId);
+  if (!w) return false;
+  const payload = buildGoogleHealthPayload(w);
 
-            if (ghAccessToken) {
-                try {
-                    const res = await fetch(GH_API_ENDPOINT, {
-                        method: 'POST',
-                        headers: {
-                            'Authorization': `Bearer ${ghAccessToken}`,
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    w.ghSynced = true;
-                    w.ghSyncedAt = new Date().toISOString();
-                    saveState();
-                    updateGHUI();
-                    renderDashboard();
-                    renderHistoryLog();
-                    showToast(`"${w.name}" saved to Google Health!`, 'fa-heart-pulse', 'text-emerald-400');
-                    return true;
-                } catch (err) {
-                    console.error('Google Health API sync error:', err);
-                    showToast('Google Health API error — check OAuth token & scopes', 'fa-circle-exclamation', 'text-rose-400');
-                    return false;
-                }
-            } else if (state.ghDemoMode) {
-                // Simulate realistic network sync
-                await new Promise(r => setTimeout(r, 450));
-                w.ghSynced = true;
-                w.ghSyncedAt = new Date().toISOString();
-                saveState();
-                updateGHUI();
-                renderDashboard();
-                renderHistoryLog();
-                showToast(`"${w.name}" synced to Google Health (Demo Mode)`, 'fa-heart-pulse', 'text-sky-400');
-                return true;
-            } else {
-                showToast('Connect Google Account or enable Demo Mode in Settings', 'fa-circle-exclamation', 'text-amber-400');
-                return false;
-            }
+  if (ghAccessToken) {
+    try {
+      const res = await fetch(GH_API_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${ghAccessToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const errBody = await res.json();
+          detail = errBody?.error?.message || JSON.stringify(errBody);
+        } catch {
+          detail = await res.text().catch(() => '');
         }
+        throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+      }
+
+      w.ghSynced = true;
+      w.ghSyncedAt = new Date().toISOString();
+      saveState();
+      updateGHUI();
+      renderDashboard();
+      renderHistoryLog();
+      showToast(`"${w.name}" saved to Google Health!`, 'fa-heart-pulse', 'text-emerald-400');
+      return true;
+    } catch (err) {
+      console.error('Google Health API sync error:', err);
+      showToast(`Sync failed (${err.message})`, 'fa-circle-exclamation', 'text-rose-400');
+      return false;
+    }
+  } else if (state.ghDemoMode) {
+    // Simulate realistic network sync
+    await new Promise(r => setTimeout(r, 450));
+    w.ghSynced = true;
+    w.ghSyncedAt = new Date().toISOString();
+    saveState();
+    updateGHUI();
+    renderDashboard();
+    renderHistoryLog();
+    showToast(`"${w.name}" synced to Google Health (Demo Mode)`, 'fa-heart-pulse', 'text-sky-400');
+    return true;
+  } else {
+    showToast('Connect Google Account or enable Demo Mode in Settings', 'fa-circle-exclamation', 'text-amber-400');
+    return false;
+  }
+}
 
         async function syncAllPendingWorkouts() {
             const pending = state.history.filter(w => !w.ghSynced);
