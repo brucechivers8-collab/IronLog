@@ -846,8 +846,81 @@
     <script>
         const STORAGE_KEY = 'ironlog_google_health_v2';
         const GH_API_ENDPOINT = 'https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints';
-        const GH_SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly';
+        const SCOPES = [
+            'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly',
+            'https://www.googleapis.com/auth/drive.file'
+        ].join(' ');
         const KG_TO_LBS = 2.20462;
+
+        const DRIVE_BACKUP_NAME = 'ironlog-backup.json';
+
+        // 1. Find the existing backup file ID in Google Drive (if any)
+        async function findDriveBackupFileId(accessToken) {
+            const q = encodeURIComponent(`name='${DRIVE_BACKUP_NAME}' and trashed=false`);
+            const res = await fetch(
+                `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&spaces=drive`,
+                {headers: {Authorization: `Bearer ${accessToken}`}}
+            );
+            if (!res.ok) throw new Error('Failed to search Google Drive');
+            const data = await res.json();
+            return data.files && data.files.length > 0 ? data.files[0].id : null;
+        }
+
+        // 2. Save (create or overwrite) the full IronLog backup to Google Drive
+        async function saveBackupToDrive(accessToken, appStateObject) {
+            const fileId = await findDriveBackupFileId(accessToken);
+            const jsonBlob = new Blob([JSON.stringify(appStateObject, null, 2)], {
+                type: 'application/json'
+            });
+
+            if (fileId) {
+                // Overwrite existing backup file
+                const res = await fetch(
+                    `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            Authorization: `Bearer ${accessToken}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: jsonBlob
+                    }
+                );
+                if (!res.ok) throw new Error('Failed to update Drive backup');
+                return fileId;
+            } else {
+                // Create the backup file for the first time using multipart upload
+                const metadata = {name: DRIVE_BACKUP_NAME, mimeType: 'application/json'};
+                const form = new FormData();
+                form.append('metadata', new Blob([JSON.stringify(metadata)], {type: 'application/json'}));
+                form.append('file', jsonBlob);
+
+                const res = await fetch(
+                    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+                    {
+                        method: 'POST',
+                        headers: {Authorization: `Bearer ${accessToken}`},
+                        body: form
+                    }
+                );
+                if (!res.ok) throw new Error('Failed to create Drive backup');
+                const created = await res.json();
+                return created.id;
+            }
+        }
+
+        // 3. Load the backup from Google Drive on login
+        async function loadBackupFromDrive(accessToken) {
+            const fileId = await findDriveBackupFileId(accessToken);
+            if (!fileId) return null; // No backup exists yet
+
+            const res = await fetch(
+                `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+                {headers: {Authorization: `Bearer ${accessToken}`}}
+            );
+            if (!res.ok) throw new Error('Failed to download Drive backup');
+            return await res.json();
+        }
 
         // Pre-populated Exercise Library
         const DEFAULT_EXERCISES = [
@@ -912,11 +985,19 @@
             defaultRest: 90,
             ghClientId: '',
             ghAutoSync: false,
+            lastUpdated: null,
             exercises: [...DEFAULT_EXERCISES],
             routines: [...DEFAULT_ROUTINES],
             history: [],
             activeWorkout: null
         };
+
+        function saveState() {
+            state.lastUpdated = new Date().toISOString();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {console.error('Failed to save state:', e);}
+        }
 
         // Runtime variables
         let ghAccessToken = null;
@@ -1140,12 +1221,35 @@
             try {
                 const tokenClient = google.accounts.oauth2.initTokenClient({
                     client_id: clientId,
-                    scope: GH_SCOPE,
-                    callback: (resp) => {
+                    scope: SCOPES,
+                    callback: async (resp) => {
                         if (resp && resp.access_token) {
                             saveGHToken(resp.access_token, resp.expires_in || 3600);
                             updateGHUI();
                             showToast('Connected to Google Health!');
+
+                            try {
+                                const remoteData = await loadBackupFromDrive(resp.access_token);
+                                if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
+                                    const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
+                                    const localTime = Date.parse(state.lastUpdated || 0) || 0;
+
+                                    if (remoteTime > localTime) {
+                                        state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
+                                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                                        updateUnitUI();
+                                        updateGHUI();
+                                        renderDashboard();
+                                        renderRoutines();
+                                        renderHistoryLog();
+                                        showToast('Restored backup from Google Drive');
+                                    } else if (localTime > remoteTime) {
+                                        await saveBackupToDrive(resp.access_token, state);
+                                    }
+                                }
+                            } catch (err) {
+                                console.warn('Drive restore failed:', err);
+                            }
                         }
                     }
                 });
@@ -1700,7 +1804,15 @@
             lastFinishedWorkoutId = record.id;
             state.activeWorkout = null;
             if (elapsedInterval) clearInterval(elapsedInterval);
-            stopRestTimer(); updateActiveIndicators(false); saveState();
+            stopRestTimer();
+            updateActiveIndicators(false);
+            saveState();
+
+            if (ghAccessToken) {
+                saveBackupToDrive(ghAccessToken, state).catch((err) => {
+                    console.warn('Drive auto-backup failed:', err);
+                });
+            }
 
             // Populate Summary Modal
             document.getElementById('summary-workout-name').textContent = record.name;
