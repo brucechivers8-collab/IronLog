@@ -846,10 +846,22 @@
     <script>
         const STORAGE_KEY = 'ironlog_google_health_v2';
         const GH_API_ENDPOINT = 'https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints';
-        const SCOPES = [
-            'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly',
-            'https://www.googleapis.com/auth/drive.file'
-        ].join(' ');
+        const GH_SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly';
+        const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+
+        function requestGoogleToken(scope, onToken) {
+            const clientId = document.getElementById('gh-client-id').value.trim() || state.ghClientId;
+            const tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: clientId,
+                scope,
+                callback: (resp) => {
+                    if (resp && resp.access_token) {
+                        onToken(resp.access_token, resp.expires_in || 3600);
+                    }
+                }
+            });
+            tokenClient.requestAccessToken({prompt: 'consent'});
+        }
         const KG_TO_LBS = 2.20462;
 
         const DRIVE_BACKUP_NAME = 'ironlog-backup.json';
@@ -1001,6 +1013,7 @@
 
         // Runtime variables
         let ghAccessToken = null;
+        let driveAccessToken = null;
         let elapsedInterval = null;
         let restInterval = null;
         let restRemaining = 0;
@@ -1221,35 +1234,38 @@
             try {
                 const tokenClient = google.accounts.oauth2.initTokenClient({
                     client_id: clientId,
-                    scope: SCOPES,
+                    scope: GH_SCOPE,
                     callback: async (resp) => {
                         if (resp && resp.access_token) {
                             saveGHToken(resp.access_token, resp.expires_in || 3600);
                             updateGHUI();
                             showToast('Connected to Google Health!');
 
-                            try {
-                                const remoteData = await loadBackupFromDrive(resp.access_token);
-                                if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
-                                    const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
-                                    const localTime = Date.parse(state.lastUpdated || 0) || 0;
+                            requestGoogleToken(DRIVE_SCOPE, async (driveToken) => {
+                                driveAccessToken = driveToken;
+                                try {
+                                    const remoteData = await loadBackupFromDrive(driveAccessToken);
+                                    if (remoteData && Array.isArray(remoteData.history) && Array.isArray(remoteData.routines)) {
+                                        const remoteTime = Date.parse(remoteData.lastUpdated || 0) || 0;
+                                        const localTime = Date.parse(state.lastUpdated || 0) || 0;
 
-                                    if (remoteTime > localTime) {
-                                        state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
-                                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                                        updateUnitUI();
-                                        updateGHUI();
-                                        renderDashboard();
-                                        renderRoutines();
-                                        renderHistoryLog();
-                                        showToast('Restored backup from Google Drive');
-                                    } else if (localTime > remoteTime) {
-                                        await saveBackupToDrive(resp.access_token, state);
+                                        if (remoteTime > localTime) {
+                                            state = {...state, ...remoteData, activeWorkout: state.activeWorkout};
+                                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                                            updateUnitUI();
+                                            updateGHUI();
+                                            renderDashboard();
+                                            renderRoutines();
+                                            renderHistoryLog();
+                                            showToast('Restored backup from Google Drive');
+                                        } else if (localTime > remoteTime) {
+                                            await saveBackupToDrive(driveAccessToken, state);
+                                        }
                                     }
+                                } catch (err) {
+                                    console.warn('Drive restore failed:', err);
                                 }
-                            } catch (err) {
-                                console.warn('Drive restore failed:', err);
-                            }
+                            });
                         }
                     }
                 });
@@ -1808,8 +1824,8 @@
             updateActiveIndicators(false);
             saveState();
 
-            if (ghAccessToken) {
-                saveBackupToDrive(ghAccessToken, state).catch((err) => {
+            if (driveAccessToken) {
+                saveBackupToDrive(driveAccessToken, state).catch((err) => {
                     console.warn('Drive auto-backup failed:', err);
                 });
             }
