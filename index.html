@@ -932,9 +932,51 @@
         let chartMetric = 'maxWeight';
         let lastFinishedWorkoutId = null;
 
+        // Token
+        const GH_TOKEN_STORAGE_KEY = 'ironlog_gh_token';
+
+        function saveGHToken(accessToken, expiresInSec = 3600) {
+            ghAccessToken = accessToken;
+            const expiresAt = Date.now() + Number(expiresInSec) * 1000;
+            try {
+                localStorage.setItem(GH_TOKEN_STORAGE_KEY, JSON.stringify({
+                    token: accessToken,
+                    expiresAt
+                }));
+            } catch (e) {
+                console.warn('Could not save Google Health token:', e);
+            }
+        }
+
+        function loadGHToken() {
+            try {
+                const raw = localStorage.getItem(GH_TOKEN_STORAGE_KEY);
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                // Treat token as expired 60 seconds early to avoid mid-request 401s
+                if (!data?.token || !data?.expiresAt || Date.now() >= data.expiresAt - 60000) {
+                    localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+                    return null;
+                }
+                ghAccessToken = data.token;
+                return data.token;
+            } catch {
+                localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+                return null;
+            }
+        }
+
+        function clearGHToken() {
+            ghAccessToken = null;
+            try {
+                localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+            } catch { }
+        }
+
         // Initialization
         function init() {
             loadState();
+            loadGHToken();
             updateUnitUI();
             updateGHUI();
             document.getElementById('settings-default-rest').value = state.defaultRest;
@@ -1101,8 +1143,7 @@
                     scope: GH_SCOPE,
                     callback: (resp) => {
                         if (resp && resp.access_token) {
-                            ghAccessToken = resp.access_token;
-                            saveState();
+                            saveGHToken(resp.access_token, resp.expires_in || 3600);
                             updateGHUI();
                             showToast('Connected to Google Health!');
                         }
@@ -1179,6 +1220,11 @@
                     });
 
                     if (!res.ok) {
+                        if (res.status === 401) {
+                            clearGHToken();
+                            updateGHUI();
+                            throw new Error('Session expired — please reconnect Google Account');
+                        }
                         let detail = '';
                         try {
                             const errBody = await res.json();
@@ -1203,7 +1249,7 @@
                     return false;
                 }
             } else {
-                showToast('Connect Google Account or enable Demo Mode in Settings', 'fa-circle-exclamation', 'text-amber-400');
+                showToast('Connect Google Account in Settings', 'fa-circle-exclamation', 'text-amber-400');
                 return false;
             }
         }
