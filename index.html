@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,35 +37,76 @@
         }
     </script>
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        input[type=number] { -moz-appearance: textfield; }
-        .view-section { animation: fadeIn 0.2s ease-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .view-section {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0f172a">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="IronLog">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IronLog">
 
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col md:flex-row">
+
+<body
+    class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col md:flex-row">
 
     <!-- Desktop Sidebar Navigation -->
     <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-slate-950 border-r border-slate-800 z-30">
         <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-800">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <div
+                class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <i class="fa-solid fa-dumbbell text-lg"></i>
             </div>
             <div>
@@ -74,24 +116,30 @@
         </div>
 
         <nav class="flex-1 px-3 py-6 space-y-1.5" id="desktop-nav">
-            <button data-view="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+            <button data-view="dashboard"
+                class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
                 <i class="fa-solid fa-house w-5 text-center"></i>
                 <span>Dashboard</span>
             </button>
-            <button data-view="workout" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white relative">
+            <button data-view="workout"
+                class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white relative">
                 <i class="fa-solid fa-stopwatch w-5 text-center"></i>
                 <span>Active Workout</span>
-                <span id="sidebar-active-badge" class="hidden ml-auto w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="sidebar-active-badge"
+                    class="hidden ml-auto w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
             </button>
-            <button data-view="routines" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+            <button data-view="routines"
+                class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
                 <i class="fa-solid fa-clipboard-list w-5 text-center"></i>
                 <span>Routines</span>
             </button>
-            <button data-view="progress" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+            <button data-view="progress"
+                class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
                 <i class="fa-solid fa-chart-line w-5 text-center"></i>
                 <span>Progress</span>
             </button>
-            <button data-view="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+            <button data-view="settings"
+                class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
                 <i class="fa-solid fa-gear w-5 text-center"></i>
                 <span>Settings</span>
             </button>
@@ -99,7 +147,8 @@
 
         <!-- Sidebar Google Health Status -->
         <div class="p-4 border-t border-slate-800 space-y-2.5">
-            <div onclick="switchView('settings')" class="cursor-pointer bg-slate-900 hover:bg-slate-850 rounded-xl p-3 border border-slate-800 transition-colors">
+            <div onclick="switchView('settings')"
+                class="cursor-pointer bg-slate-900 hover:bg-slate-850 rounded-xl p-3 border border-slate-800 transition-colors">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
                         <i class="fa-solid fa-heart-pulse text-sky-400"></i> Google Health
@@ -110,25 +159,30 @@
             </div>
             <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800 flex items-center justify-between">
                 <span class="text-xs text-slate-400">Unit</span>
-                <button onclick="toggleUnit()" id="sidebar-unit-btn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 hover:bg-slate-700 transition-colors uppercase">kg</button>
+                <button onclick="toggleUnit()" id="sidebar-unit-btn"
+                    class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 hover:bg-slate-700 transition-colors uppercase">kg</button>
             </div>
         </div>
     </aside>
 
     <!-- Mobile Top Header -->
-    <header class="md:hidden sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 h-14 flex items-center justify-between">
+    <header
+        class="md:hidden sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 h-14 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <div
+                class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <i class="fa-solid fa-dumbbell text-sm"></i>
             </div>
             <span class="font-bold text-base tracking-tight text-white">IronLog</span>
         </div>
         <div class="flex items-center gap-2">
-            <button onclick="switchView('workout')" id="mobile-active-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
+            <button onclick="switchView('workout')" id="mobile-active-pill"
+                class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span id="mobile-active-timer">00:00</span>
             </button>
-            <button onclick="toggleUnit()" id="mobile-unit-btn" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 uppercase">kg</button>
+            <button onclick="toggleUnit()" id="mobile-unit-btn"
+                class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 uppercase">kg</button>
         </div>
     </header>
 
@@ -141,9 +195,11 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Dashboard</h2>
-                        <p class="text-sm text-slate-400 mt-1" id="dashboard-date-label">Track progressive overload &amp; sync to Google Health.</p>
+                        <p class="text-sm text-slate-400 mt-1" id="dashboard-date-label">Track progressive overload
+                            &amp; sync to Google Health.</p>
                     </div>
-                    <button onclick="startEmptyWorkout()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
+                    <button onclick="startEmptyWorkout()"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
                         <i class="fa-solid fa-plus"></i>
                         Start Empty Workout
                     </button>
@@ -172,10 +228,12 @@
                             <span class="text-xs font-medium uppercase tracking-wider">Weekly Vol</span>
                             <i class="fa-solid fa-weight-hanging text-purple-400 text-sm"></i>
                         </div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-white truncate" id="stat-weekly-volume">0</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white truncate" id="stat-weekly-volume">0
+                        </div>
                         <div class="text-xs text-slate-400 mt-1" id="stat-volume-unit">kg lifted</div>
                     </div>
-                    <div onclick="switchView('settings')" class="cursor-pointer bg-slate-800 hover:border-sky-500/50 transition-colors rounded-2xl p-4 sm:p-5 border border-slate-700/60">
+                    <div onclick="switchView('settings')"
+                        class="cursor-pointer bg-slate-800 hover:border-sky-500/50 transition-colors rounded-2xl p-4 sm:p-5 border border-slate-700/60">
                         <div class="flex items-center justify-between text-slate-400 mb-2">
                             <span class="text-xs font-medium uppercase tracking-wider">Google Health</span>
                             <i class="fa-solid fa-heart-pulse text-sky-400 text-sm"></i>
@@ -189,11 +247,13 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-lg font-bold text-white">Quick Start Routines</h3>
-                        <button onclick="switchView('routines')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                        <button onclick="switchView('routines')"
+                            class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                             Manage all <i class="fa-solid fa-arrow-right ml-1"></i>
                         </button>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" id="dashboard-routines-list">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+                        id="dashboard-routines-list">
                         <!-- Populated by JS -->
                     </div>
                 </div>
@@ -202,7 +262,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-lg font-bold text-white">Recent Workouts</h3>
-                        <button onclick="switchView('progress'); switchProgressTab('history');" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                        <button onclick="switchView('progress'); switchProgressTab('history');"
+                            class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                             View history <i class="fa-solid fa-arrow-right ml-1"></i>
                         </button>
                     </div>
@@ -214,17 +275,22 @@
 
             <!-- ==================== ACTIVE WORKOUT VIEW ==================== -->
             <section id="view-workout" class="view-section hidden space-y-5">
-                <div id="no-active-workout" class="bg-slate-800 rounded-2xl border border-slate-700/60 p-8 sm:p-12 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center mx-auto mb-4 text-slate-500">
+                <div id="no-active-workout"
+                    class="bg-slate-800 rounded-2xl border border-slate-700/60 p-8 sm:p-12 text-center">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center mx-auto mb-4 text-slate-500">
                         <i class="fa-solid fa-dumbbell text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-2">No Active Workout</h3>
-                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">Start a blank session or pick one of your routines to log sets with previous bests inline, then save straight to Google Health.</p>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">Start a blank session or pick one of your
+                        routines to log sets with previous bests inline, then save straight to Google Health.</p>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <button onclick="startEmptyWorkout()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all">
+                        <button onclick="startEmptyWorkout()"
+                            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all">
                             <i class="fa-solid fa-plus mr-2"></i>Start Empty Workout
                         </button>
-                        <button onclick="switchView('routines')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition-all">
+                        <button onclick="switchView('routines')"
+                            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition-all">
                             Choose Routine
                         </button>
                     </div>
@@ -232,26 +298,34 @@
 
                 <div id="active-workout-container" class="hidden space-y-4">
                     <!-- Active Header with Pause/Resume -->
-                    <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div
+                        class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex-1 min-w-0">
-                            <input type="text" id="active-workout-name" onchange="updateActiveWorkoutName(this.value)" placeholder="Workout Name" class="w-full bg-transparent text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 rounded-lg px-1 -ml-1">
+                            <input type="text" id="active-workout-name" onchange="updateActiveWorkoutName(this.value)"
+                                placeholder="Workout Name"
+                                class="w-full bg-transparent text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 rounded-lg px-1 -ml-1">
                             <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 mt-1.5 px-0.5">
-                                <span id="active-timer-badge" class="flex items-center gap-1.5 text-emerald-400 font-semibold font-mono">
+                                <span id="active-timer-badge"
+                                    class="flex items-center gap-1.5 text-emerald-400 font-semibold font-mono">
                                     <i class="fa-regular fa-clock"></i>
                                     <span id="active-elapsed-timer">00:00</span>
                                 </span>
-                                <span id="active-paused-label" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold uppercase">Paused</span>
+                                <span id="active-paused-label"
+                                    class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold uppercase">Paused</span>
                                 <span id="active-stats-summary">0 sets • 0 kg</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-                            <button onclick="togglePauseWorkout()" id="pause-resume-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-amber-400 border border-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                            <button onclick="togglePauseWorkout()" id="pause-resume-btn"
+                                class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-amber-400 border border-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5">
                                 <i class="fa-solid fa-pause"></i> Pause
                             </button>
-                            <button onclick="confirmDiscardWorkout()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 text-xs font-semibold transition-colors">
+                            <button onclick="confirmDiscardWorkout()"
+                                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 text-xs font-semibold transition-colors">
                                 Discard
                             </button>
-                            <button onclick="finishWorkout()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
+                            <button onclick="finishWorkout()"
+                                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
                                 Finish Workout
                             </button>
                         </div>
@@ -263,31 +337,43 @@
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-hourglass-half text-amber-400 text-sm"></i>
                                 <span class="text-xs font-semibold text-slate-300">Rest</span>
-                                <span id="rest-timer-display" class="font-mono text-sm font-bold text-white bg-slate-900 px-2.5 py-0.5 rounded-lg border border-slate-700">00:00</span>
+                                <span id="rest-timer-display"
+                                    class="font-mono text-sm font-bold text-white bg-slate-900 px-2.5 py-0.5 rounded-lg border border-slate-700">00:00</span>
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button onclick="adjustRestTimer(-15)" id="rest-minus-btn" class="hidden px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">-15s</button>
-                                <button onclick="adjustRestTimer(15)" id="rest-plus-btn" class="hidden px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">+15s</button>
-                                <button onclick="startRestTimer(60)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">60s</button>
-                                <button onclick="startRestTimer(90)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">90s</button>
-                                <button onclick="startRestTimer(120)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">120s</button>
-                                <button onclick="stopRestTimer()" id="rest-stop-btn" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-400">Skip</button>
+                                <button onclick="adjustRestTimer(-15)" id="rest-minus-btn"
+                                    class="hidden px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">-15s</button>
+                                <button onclick="adjustRestTimer(15)" id="rest-plus-btn"
+                                    class="hidden px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">+15s</button>
+                                <button onclick="startRestTimer(60)"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">60s</button>
+                                <button onclick="startRestTimer(90)"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">90s</button>
+                                <button onclick="startRestTimer(120)"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700">120s</button>
+                                <button onclick="stopRestTimer()" id="rest-stop-btn"
+                                    class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-400">Skip</button>
                             </div>
                         </div>
                         <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-2.5">
-                            <div id="rest-timer-bar" class="h-full bg-amber-400 transition-all duration-1000 ease-linear" style="width: 0%;"></div>
+                            <div id="rest-timer-bar"
+                                class="h-full bg-amber-400 transition-all duration-1000 ease-linear" style="width: 0%;">
+                            </div>
                         </div>
                     </div>
 
                     <!-- Workout Notes -->
                     <div>
-                        <textarea id="active-workout-notes" onchange="updateActiveWorkoutNotes(this.value)" rows="2" placeholder="Add workout notes (e.g., energy levels, progressive overload targets, form cues)..." class="w-full bg-slate-800 border border-slate-700/60 rounded-2xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 transition-colors"></textarea>
+                        <textarea id="active-workout-notes" onchange="updateActiveWorkoutNotes(this.value)" rows="2"
+                            placeholder="Add workout notes (e.g., energy levels, progressive overload targets, form cues)..."
+                            class="w-full bg-slate-800 border border-slate-700/60 rounded-2xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 transition-colors"></textarea>
                     </div>
 
                     <!-- Exercise List -->
                     <div id="active-exercises-list" class="space-y-4"></div>
 
-                    <button onclick="openExerciseModal('workout')" class="w-full py-3.5 rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-500/60 hover:bg-emerald-500/5 text-slate-300 hover:text-emerald-400 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                    <button onclick="openExerciseModal('workout')"
+                        class="w-full py-3.5 rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-500/60 hover:bg-emerald-500/5 text-slate-300 hover:text-emerald-400 font-semibold text-sm transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-plus"></i> Add Exercise
                     </button>
                 </div>
@@ -298,9 +384,11 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Routines</h2>
-                        <p class="text-sm text-slate-400 mt-1">Create, edit, duplicate, and manage your training templates.</p>
+                        <p class="text-sm text-slate-400 mt-1">Create, edit, duplicate, and manage your training
+                            templates.</p>
                     </div>
-                    <button onclick="openRoutineModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
+                    <button onclick="openRoutineModal()"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
                         <i class="fa-solid fa-plus"></i> Create Routine
                     </button>
                 </div>
@@ -313,11 +401,15 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Progress &amp; History</h2>
-                        <p class="text-sm text-slate-400 mt-1">Week-by-week progressive overload analytics and synced workout history.</p>
+                        <p class="text-sm text-slate-400 mt-1">Week-by-week progressive overload analytics and synced
+                            workout history.</p>
                     </div>
                     <div class="inline-flex p-1 rounded-xl bg-slate-800 border border-slate-700/60 self-start">
-                        <button onclick="switchProgressTab('overload')" id="tab-progress-overload" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-500 text-slate-950">Week-by-Week Overload</button>
-                        <button onclick="switchProgressTab('history')" id="tab-progress-history" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">History</button>
+                        <button onclick="switchProgressTab('overload')" id="tab-progress-overload"
+                            class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-500 text-slate-950">Week-by-Week
+                            Overload</button>
+                        <button onclick="switchProgressTab('history')" id="tab-progress-history"
+                            class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">History</button>
                     </div>
                 </div>
 
@@ -327,19 +419,27 @@
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                             <div class="flex-1">
                                 <label class="block text-xs font-medium text-slate-400 mb-1">Select Exercise</label>
-                                <select id="chart-exercise-select" onchange="renderOverloadView()" class="w-full sm:w-80 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"></select>
+                                <select id="chart-exercise-select" onchange="renderOverloadView()"
+                                    class="w-full sm:w-80 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"></select>
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button onclick="setChartMetric('maxWeight')" id="metric-maxWeight" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Max Weight</button>
-                                <button onclick="setChartMetric('1rm')" id="metric-1rm" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Est. 1RM</button>
-                                <button onclick="setChartMetric('volume')" id="metric-volume" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Weekly Volume</button>
+                                <button onclick="setChartMetric('maxWeight')" id="metric-maxWeight"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Max
+                                    Weight</button>
+                                <button onclick="setChartMetric('1rm')" id="metric-1rm"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Est.
+                                    1RM</button>
+                                <button onclick="setChartMetric('volume')" id="metric-volume"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Weekly
+                                    Volume</button>
                             </div>
                         </div>
 
                         <div class="relative h-72 w-full">
                             <canvas id="overloadChart"></canvas>
                         </div>
-                        <p id="chart-empty-msg" class="hidden text-center text-sm text-slate-400 py-8">Log at least one workout containing this exercise to see your weekly progressive overload chart.</p>
+                        <p id="chart-empty-msg" class="hidden text-center text-sm text-slate-400 py-8">Log at least one
+                            workout containing this exercise to see your weekly progressive overload chart.</p>
                     </div>
 
                     <!-- Week-by-Week Comparison Table -->
@@ -379,41 +479,59 @@
             <!-- ==================== SETTINGS & GOOGLE HEALTH SYNC VIEW ==================== -->
             <section id="view-settings" class="view-section hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings &amp; Google Health</h2>
-                    <p class="text-sm text-slate-400 mt-1">Configure automatic workout syncing into Google Health and manage your local data.</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings &amp; Google Health
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Configure automatic workout syncing into Google Health and
+                        manage your local data.</p>
                 </div>
 
                 <!-- Google Health Integration Card -->
-                <div class="bg-slate-800 rounded-2xl p-5 sm:p-6 border border-sky-500/30 shadow-lg shadow-sky-900/10 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700/60">
+                <div
+                    class="bg-slate-800 rounded-2xl p-5 sm:p-6 border border-sky-500/30 shadow-lg shadow-sky-900/10 space-y-5">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700/60">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
+                            <div
+                                class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
                                 <i class="fa-solid fa-heart-pulse text-xl"></i>
                             </div>
                             <div>
                                 <h3 class="text-lg font-bold text-white">Google Health Integration</h3>
-                                <p class="text-xs text-slate-400">Push completed strength sessions directly to your Google Health profile.</p>
+                                <p class="text-xs text-slate-400">Push completed strength sessions directly to your
+                                    Google Health profile.</p>
                             </div>
                         </div>
-                        <span id="gh-connection-badge" class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                        <span id="gh-connection-badge"
+                            class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
                             Not Connected
                         </span>
                     </div>
 
-                    <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-700/60 text-xs text-slate-300 leading-relaxed space-y-1.5">
-                        <p><strong class="text-white">How IronLog syncs:</strong> Completed workouts are written via the <strong>Google Health API v4</strong> (<code class="text-sky-300 bg-slate-800 px-1.5 py-0.5 rounded">POST https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints</code>) using scope <code class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded break-all">https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly</code>.</p>
-                        <p class="text-slate-400">Pause/Resume events recorded during your session are included so Google Health calculates your exact active duration.</p>
+                    <div
+                        class="bg-slate-900/70 rounded-xl p-4 border border-slate-700/60 text-xs text-slate-300 leading-relaxed space-y-1.5">
+                        <p><strong class="text-white">How IronLog syncs:</strong> Completed workouts are written via the
+                            <strong>Google Health API v4</strong> (<code
+                                class="text-sky-300 bg-slate-800 px-1.5 py-0.5 rounded">POST https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints</code>)
+                            using scope <code
+                                class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded break-all">https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly</code>.
+                        </p>
+                        <p class="text-slate-400">Pause/Resume events recorded during your session are included so
+                            Google Health calculates your exact active duration.</p>
                     </div>
 
                     <!-- Demo / Test Sync Mode Toggle -->
                     <div class="flex items-center justify-between py-2 border-b border-slate-700/50">
                         <div>
                             <div class="text-sm font-semibold text-white">Demo / Test Sync Mode</div>
-                            <div class="text-xs text-slate-400">Simulate real Google Health API syncing immediately without OAuth credentials</div>
+                            <div class="text-xs text-slate-400">Simulate real Google Health API syncing immediately
+                                without OAuth credentials</div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="gh-demo-mode" onchange="toggleGHDemoMode(this.checked)" class="sr-only peer">
-                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
+                            <input type="checkbox" id="gh-demo-mode" onchange="toggleGHDemoMode(this.checked)"
+                                class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500">
+                            </div>
                         </label>
                     </div>
 
@@ -421,32 +539,43 @@
                     <div class="space-y-2">
                         <label class="block text-xs font-medium text-slate-300">Google Cloud OAuth 2.0 Client ID</label>
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="gh-client-id" placeholder="e.g. 1234567890-abcdef.apps.googleusercontent.com" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
-                            <button onclick="saveGHClientId()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white transition-colors">Save ID</button>
+                            <input type="text" id="gh-client-id"
+                                placeholder="e.g. 1234567890-abcdef.apps.googleusercontent.com"
+                                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                            <button onclick="saveGHClientId()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white transition-colors">Save
+                                ID</button>
                         </div>
                     </div>
 
                     <!-- Connect & Auto-sync -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-slate-700/50">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-slate-700/50">
                         <div>
                             <div class="text-sm font-semibold text-white">Auto-save to Google Health</div>
                             <div class="text-xs text-slate-400">Automatically push workouts when you press Finish</div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="gh-auto-sync" onchange="toggleGHAutoSync(this.checked)" class="sr-only peer">
-                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            <input type="checkbox" id="gh-auto-sync" onchange="toggleGHAutoSync(this.checked)"
+                                class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500">
+                            </div>
                         </label>
                     </div>
 
                     <div class="flex flex-wrap gap-3 pt-1">
-                        <button onclick="connectGoogleAccount()" id="gh-connect-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-sky-500/20">
+                        <button onclick="connectGoogleAccount()" id="gh-connect-btn"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-sky-500/20">
                             <i class="fa-brands fa-google"></i> Connect Google Account
                         </button>
-                        <button onclick="syncAllPendingWorkouts()" id="gh-sync-all-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
+                        <button onclick="syncAllPendingWorkouts()" id="gh-sync-all-btn"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
                             <i class="fa-solid fa-arrows-rotate text-emerald-400"></i>
                             <span>Sync All Pending (<span id="pending-sync-count">0</span>)</span>
                         </button>
-                        <button onclick="openPayloadPreviewModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-slate-200 transition-colors">
+                        <button onclick="openPayloadPreviewModal()"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-slate-200 transition-colors">
                             <i class="fa-solid fa-code text-sky-400"></i> Preview / Export JSON Payload
                         </button>
                     </div>
@@ -463,14 +592,16 @@
                                 <div class="text-sm font-medium text-white">Weight Unit</div>
                                 <div class="text-xs text-slate-400">Kilograms (kg) or pounds (lbs)</div>
                             </div>
-                            <button onclick="toggleUnit()" id="settings-unit-btn" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-emerald-400 hover:bg-slate-700 transition-colors uppercase">kg</button>
+                            <button onclick="toggleUnit()" id="settings-unit-btn"
+                                class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-emerald-400 hover:bg-slate-700 transition-colors uppercase">kg</button>
                         </div>
                         <div class="flex items-center justify-between py-2">
                             <div>
                                 <div class="text-sm font-medium text-white">Default Rest Timer</div>
                                 <div class="text-xs text-slate-400">Auto-start when checking off a set</div>
                             </div>
-                            <select id="settings-default-rest" onchange="updateDefaultRest(this.value)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <select id="settings-default-rest" onchange="updateDefaultRest(this.value)"
+                                class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
                                 <option value="0">Off</option>
                                 <option value="60">60 sec</option>
                                 <option value="90">90 sec</option>
@@ -484,18 +615,22 @@
                         <h3 class="text-base font-bold text-white flex items-center gap-2">
                             <i class="fa-solid fa-database text-purple-400"></i> Backup &amp; Reset
                         </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">All workouts, routines, and PRs are saved locally in your browser. Export a full JSON backup anytime.</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">All workouts, routines, and PRs are saved
+                            locally in your browser. Export a full JSON backup anytime.</p>
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <button onclick="exportData()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
+                            <button onclick="exportData()"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors">
                                 <i class="fa-solid fa-download text-emerald-400"></i> Export Backup
                             </button>
-                            <label class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors cursor-pointer">
+                            <label
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-sm font-semibold text-white transition-colors cursor-pointer">
                                 <i class="fa-solid fa-upload text-sky-400"></i> Import Backup
                                 <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                             </label>
                         </div>
                         <div class="pt-3 border-t border-slate-700/50">
-                            <button onclick="confirmClearAllData()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-sm font-semibold text-rose-400 transition-colors">
+                            <button onclick="confirmClearAllData()"
+                                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-sm font-semibold text-rose-400 transition-colors">
                                 <i class="fa-solid fa-trash-can"></i> Reset All Data
                             </button>
                         </div>
@@ -508,20 +643,26 @@
     <!-- Mobile Bottom Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 z-30">
         <div class="grid grid-cols-5 h-16" id="mobile-nav">
-            <button data-view="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
+            <button data-view="dashboard"
+                class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
                 <i class="fa-solid fa-house text-base"></i><span>Home</span>
             </button>
-            <button data-view="workout" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400 relative">
+            <button data-view="workout"
+                class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400 relative">
                 <i class="fa-solid fa-stopwatch text-base"></i><span>Workout</span>
-                <span id="mobile-nav-active-dot" class="hidden absolute top-2.5 right-[26%] w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="mobile-nav-active-dot"
+                    class="hidden absolute top-2.5 right-[26%] w-2 h-2 rounded-full bg-emerald-500"></span>
             </button>
-            <button data-view="routines" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
+            <button data-view="routines"
+                class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
                 <i class="fa-solid fa-clipboard-list text-base"></i><span>Routines</span>
             </button>
-            <button data-view="progress" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
+            <button data-view="progress"
+                class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
                 <i class="fa-solid fa-chart-line text-base"></i><span>Progress</span>
             </button>
-            <button data-view="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
+            <button data-view="settings"
+                class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-400">
                 <i class="fa-solid fa-gear text-base"></i><span>Settings</span>
             </button>
         </div>
@@ -530,21 +671,30 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- Exercise Picker Modal -->
-    <div id="exercise-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-slate-800 border border-slate-700 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+    <div id="exercise-modal"
+        class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+        <div
+            class="bg-slate-800 border border-slate-700 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-700">
                 <h3 class="text-lg font-bold text-white">Add Exercise</h3>
-                <button onclick="closeExerciseModal()" class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeExerciseModal()"
+                    class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-4 space-y-3 border-b border-slate-700/70">
-                <input type="text" id="exercise-search" oninput="renderExercisePicker()" placeholder="Search exercises..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="exercise-category-filters"></div>
+                <input type="text" id="exercise-search" oninput="renderExercisePicker()"
+                    placeholder="Search exercises..."
+                    class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="exercise-category-filters">
+                </div>
             </div>
             <div class="flex-1 overflow-y-auto p-3 space-y-1.5" id="exercise-picker-list"></div>
             <div class="p-4 border-t border-slate-700 bg-slate-850">
                 <div class="flex gap-2">
-                    <input type="text" id="custom-exercise-name" placeholder="New custom exercise..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                    <select id="custom-exercise-group" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                    <input type="text" id="custom-exercise-name" placeholder="New custom exercise..."
+                        class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    <select id="custom-exercise-group"
+                        class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
                         <option value="Chest">Chest</option>
                         <option value="Back">Back</option>
                         <option value="Legs">Legs</option>
@@ -552,43 +702,57 @@
                         <option value="Arms">Arms</option>
                         <option value="Core">Core</option>
                     </select>
-                    <button onclick="addCustomExercise()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Add</button>
+                    <button onclick="addCustomExercise()"
+                        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Add</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Create / Edit Routine Modal -->
-    <div id="routine-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-slate-800 border border-slate-700 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+    <div id="routine-modal"
+        class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+        <div
+            class="bg-slate-800 border border-slate-700 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-700">
                 <h3 class="text-lg font-bold text-white" id="routine-modal-title">Create Routine</h3>
-                <button onclick="closeRoutineModal()" class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeRoutineModal()"
+                    class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 flex-1">
                 <div>
                     <label class="block text-xs font-medium text-slate-400 mb-1">Routine Name</label>
-                    <input type="text" id="routine-name-input" placeholder="e.g., Upper Body A" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="routine-name-input" placeholder="e.g., Upper Body A"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label class="text-xs font-medium text-slate-400">Exercises</label>
-                        <button onclick="openExerciseModal('routine')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300"><i class="fa-solid fa-plus mr-1"></i>Add Exercise</button>
+                        <button onclick="openExerciseModal('routine')"
+                            class="text-xs font-semibold text-emerald-400 hover:text-emerald-300"><i
+                                class="fa-solid fa-plus mr-1"></i>Add Exercise</button>
                     </div>
                     <div id="routine-modal-exercises" class="space-y-2"></div>
                 </div>
             </div>
             <div class="p-4 border-t border-slate-700 flex justify-end gap-2 bg-slate-850">
-                <button onclick="closeRoutineModal()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white">Cancel</button>
-                <button onclick="saveRoutine()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-sm font-bold text-slate-950">Save Routine</button>
+                <button onclick="closeRoutineModal()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white">Cancel</button>
+                <button onclick="saveRoutine()"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-sm font-bold text-slate-950">Save
+                    Routine</button>
             </div>
         </div>
     </div>
 
     <!-- Workout Completion Summary Modal -->
-    <div id="summary-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 text-center shadow-2xl space-y-4">
-            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+    <div id="summary-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div
+            class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 text-center shadow-2xl space-y-4">
+            <div
+                class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
                 <i class="fa-solid fa-trophy text-2xl"></i>
             </div>
             <div>
@@ -615,7 +779,8 @@
                 </div>
             </div>
 
-            <div id="summary-prs-container" class="hidden text-left bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5">
+            <div id="summary-prs-container"
+                class="hidden text-left bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5">
                 <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <i class="fa-solid fa-medal"></i> New Personal Records
                 </div>
@@ -623,11 +788,13 @@
             </div>
 
             <div class="space-y-2 pt-1">
-                <button id="summary-gh-btn" onclick="syncWorkoutFromSummary()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-sky-500/20">
+                <button id="summary-gh-btn" onclick="syncWorkoutFromSummary()"
+                    class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-sky-500/20">
                     <i class="fa-solid fa-heart-pulse"></i>
                     <span id="summary-gh-btn-text">Save to Google Health</span>
                 </button>
-                <button onclick="closeSummaryModal()" class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition-colors">
+                <button onclick="closeSummaryModal()"
+                    class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition-colors">
                     Done — Back to Dashboard
                 </button>
             </div>
@@ -635,40 +802,54 @@
     </div>
 
     <!-- Google Health JSON Payload Preview Modal -->
-    <div id="payload-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="bg-slate-800 border border-slate-700 w-full max-w-2xl rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+    <div id="payload-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div
+            class="bg-slate-800 border border-slate-700 w-full max-w-2xl rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-700">
                 <div>
                     <h3 class="text-base font-bold text-white">Google Health API v4 Payload Preview</h3>
                     <p class="text-[11px] text-slate-400">POST /v4/users/me/dataTypes/exercise/dataPoints</p>
                 </div>
-                <button onclick="document.getElementById('payload-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="document.getElementById('payload-modal').classList.add('hidden')"
+                    class="w-8 h-8 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-4 overflow-y-auto flex-1 bg-slate-950">
-                <pre id="payload-preview-code" class="text-[11px] text-sky-300 font-mono whitespace-pre-wrap break-all"></pre>
+                <pre id="payload-preview-code"
+                    class="text-[11px] text-sky-300 font-mono whitespace-pre-wrap break-all"></pre>
             </div>
             <div class="p-4 border-t border-slate-700 flex justify-end gap-2 bg-slate-850">
-                <button onclick="copyPayloadToClipboard()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white">Copy JSON</button>
-                <button onclick="downloadLatestPayload()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-slate-950">Export JSON</button>
+                <button onclick="copyPayloadToClipboard()"
+                    class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white">Copy
+                    JSON</button>
+                <button onclick="downloadLatestPayload()"
+                    class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-slate-950">Export
+                    JSON</button>
             </div>
         </div>
     </div>
 
     <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div id="confirm-modal"
+        class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
         <div class="bg-slate-800 border border-slate-700 w-full max-w-sm rounded-2xl p-5 shadow-2xl">
             <h3 class="text-lg font-bold text-white mb-2" id="confirm-title">Are you sure?</h3>
             <p class="text-sm text-slate-400 mb-5" id="confirm-message">This action cannot be undone.</p>
             <div class="flex justify-end gap-2">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white">Cancel</button>
-                <button id="confirm-action-btn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-sm font-bold text-white">Confirm</button>
+                <button onclick="closeConfirmModal()"
+                    class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold text-white">Cancel</button>
+                <button id="confirm-action-btn"
+                    class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-sm font-bold text-white">Confirm</button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-[70] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-950 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+    <div id="toast"
+        class="fixed bottom-20 md:bottom-6 right-4 z-[70] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div
+            class="bg-slate-950 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5">
             <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
             <span id="toast-message">Saved</span>
         </div>
@@ -683,24 +864,24 @@
 
         // Pre-populated Exercise Library
         const DEFAULT_EXERCISES = [
-            { id: 'ex-bench', name: 'Barbell Bench Press', group: 'Chest' },
-            { id: 'ex-incline-db', name: 'Incline Dumbbell Press', group: 'Chest' },
-            { id: 'ex-cable-fly', name: 'Cable Chest Fly', group: 'Chest' },
-            { id: 'ex-pushup', name: 'Push-Ups', group: 'Chest' },
-            { id: 'ex-deadlift', name: 'Deadlift', group: 'Back' },
-            { id: 'ex-pullup', name: 'Pull-Ups', group: 'Back' },
-            { id: 'ex-bb-row', name: 'Barbell Row', group: 'Back' },
-            { id: 'ex-lat-pulldown', name: 'Lat Pulldown', group: 'Back' },
-            { id: 'ex-squat', name: 'Barbell Back Squat', group: 'Legs' },
-            { id: 'ex-rdl', name: 'Romanian Deadlift', group: 'Legs' },
-            { id: 'ex-leg-press', name: 'Leg Press', group: 'Legs' },
-            { id: 'ex-leg-curl', name: 'Hamstring Curl', group: 'Legs' },
-            { id: 'ex-ohp', name: 'Overhead Barbell Press', group: 'Shoulders' },
-            { id: 'ex-lat-raise', name: 'Lateral Raise', group: 'Shoulders' },
-            { id: 'ex-face-pull', name: 'Face Pull', group: 'Shoulders' },
-            { id: 'ex-bb-curl', name: 'Barbell Bicep Curl', group: 'Arms' },
-            { id: 'ex-tri-pushdown', name: 'Tricep Rope Pushdown', group: 'Arms' },
-            { id: 'ex-plank', name: 'Plank', group: 'Core' }
+            {id: 'ex-bench', name: 'Barbell Bench Press', group: 'Chest'},
+            {id: 'ex-incline-db', name: 'Incline Dumbbell Press', group: 'Chest'},
+            {id: 'ex-cable-fly', name: 'Cable Chest Fly', group: 'Chest'},
+            {id: 'ex-pushup', name: 'Push-Ups', group: 'Chest'},
+            {id: 'ex-deadlift', name: 'Deadlift', group: 'Back'},
+            {id: 'ex-pullup', name: 'Pull-Ups', group: 'Back'},
+            {id: 'ex-bb-row', name: 'Barbell Row', group: 'Back'},
+            {id: 'ex-lat-pulldown', name: 'Lat Pulldown', group: 'Back'},
+            {id: 'ex-squat', name: 'Barbell Back Squat', group: 'Legs'},
+            {id: 'ex-rdl', name: 'Romanian Deadlift', group: 'Legs'},
+            {id: 'ex-leg-press', name: 'Leg Press', group: 'Legs'},
+            {id: 'ex-leg-curl', name: 'Hamstring Curl', group: 'Legs'},
+            {id: 'ex-ohp', name: 'Overhead Barbell Press', group: 'Shoulders'},
+            {id: 'ex-lat-raise', name: 'Lateral Raise', group: 'Shoulders'},
+            {id: 'ex-face-pull', name: 'Face Pull', group: 'Shoulders'},
+            {id: 'ex-bb-curl', name: 'Barbell Bicep Curl', group: 'Arms'},
+            {id: 'ex-tri-pushdown', name: 'Tricep Rope Pushdown', group: 'Arms'},
+            {id: 'ex-plank', name: 'Plank', group: 'Core'}
         ];
 
         const DEFAULT_ROUTINES = [
@@ -708,32 +889,32 @@
                 id: 'rt-push',
                 name: 'Push Day',
                 exercises: [
-                    { exerciseId: 'ex-bench', targetSets: 3 },
-                    { exerciseId: 'ex-incline-db', targetSets: 3 },
-                    { exerciseId: 'ex-ohp', targetSets: 3 },
-                    { exerciseId: 'ex-lat-raise', targetSets: 3 },
-                    { exerciseId: 'ex-tri-pushdown', targetSets: 3 }
+                    {exerciseId: 'ex-bench', targetSets: 3},
+                    {exerciseId: 'ex-incline-db', targetSets: 3},
+                    {exerciseId: 'ex-ohp', targetSets: 3},
+                    {exerciseId: 'ex-lat-raise', targetSets: 3},
+                    {exerciseId: 'ex-tri-pushdown', targetSets: 3}
                 ]
             },
             {
                 id: 'rt-pull',
                 name: 'Pull Day',
                 exercises: [
-                    { exerciseId: 'ex-deadlift', targetSets: 3 },
-                    { exerciseId: 'ex-bb-row', targetSets: 3 },
-                    { exerciseId: 'ex-lat-pulldown', targetSets: 3 },
-                    { exerciseId: 'ex-face-pull', targetSets: 3 },
-                    { exerciseId: 'ex-bb-curl', targetSets: 3 }
+                    {exerciseId: 'ex-deadlift', targetSets: 3},
+                    {exerciseId: 'ex-bb-row', targetSets: 3},
+                    {exerciseId: 'ex-lat-pulldown', targetSets: 3},
+                    {exerciseId: 'ex-face-pull', targetSets: 3},
+                    {exerciseId: 'ex-bb-curl', targetSets: 3}
                 ]
             },
             {
                 id: 'rt-legs',
                 name: 'Leg Day',
                 exercises: [
-                    { exerciseId: 'ex-squat', targetSets: 4 },
-                    { exerciseId: 'ex-rdl', targetSets: 3 },
-                    { exerciseId: 'ex-leg-press', targetSets: 3 },
-                    { exerciseId: 'ex-leg-curl', targetSets: 3 }
+                    {exerciseId: 'ex-squat', targetSets: 4},
+                    {exerciseId: 'ex-rdl', targetSets: 3},
+                    {exerciseId: 'ex-leg-press', targetSets: 3},
+                    {exerciseId: 'ex-leg-curl', targetSets: 3}
                 ]
             }
         ];
@@ -752,9 +933,9 @@
                     const sets = e.sets.map(s => {
                         totalSets++;
                         volumeKg += s[0] * s[1];
-                        return { weightKg: s[0], reps: s[1], completed: true };
+                        return {weightKg: s[0], reps: s[1], completed: true};
                     });
-                    return { exerciseId: e.id, sets };
+                    return {exerciseId: e.id, sets};
                 });
                 const startIso = daysAgo(dAgo);
                 return {
@@ -768,51 +949,51 @@
 
             return [
                 makeWorkout('seed-10', 'Push Day', 1, 3180, 2940, false, 'Hit a new bench PR! Felt really strong on the top set.', [
-                    { id: 'ex-bench', sets: [[85, 6], [85, 6], [85, 5]] },
-                    { id: 'ex-incline-db', sets: [[30, 8], [30, 8], [30, 7]] },
-                    { id: 'ex-ohp', sets: [[50, 8], [50, 7], [50, 7]] }
+                    {id: 'ex-bench', sets: [[85, 6], [85, 6], [85, 5]]},
+                    {id: 'ex-incline-db', sets: [[30, 8], [30, 8], [30, 7]]},
+                    {id: 'ex-ohp', sets: [[50, 8], [50, 7], [50, 7]]}
                 ]),
                 makeWorkout('seed-9', 'Pull Day', 3, 3000, 2820, true, 'Solid back pump. Grip held up nicely on deadlifts.', [
-                    { id: 'ex-deadlift', sets: [[127.5, 5], [127.5, 5], [127.5, 5]] },
-                    { id: 'ex-bb-row', sets: [[75, 8], [75, 8], [75, 8]] },
-                    { id: 'ex-bb-curl', sets: [[35, 10], [35, 10], [35, 9]] }
+                    {id: 'ex-deadlift', sets: [[127.5, 5], [127.5, 5], [127.5, 5]]},
+                    {id: 'ex-bb-row', sets: [[75, 8], [75, 8], [75, 8]]},
+                    {id: 'ex-bb-curl', sets: [[35, 10], [35, 10], [35, 9]]}
                 ]),
                 makeWorkout('seed-8', 'Leg Day', 5, 3420, 3150, true, 'Depth felt crisp on every squat set.', [
-                    { id: 'ex-squat', sets: [[107.5, 5], [107.5, 5], [107.5, 5], [107.5, 5]] },
-                    { id: 'ex-rdl', sets: [[90, 8], [90, 8], [90, 8]] }
+                    {id: 'ex-squat', sets: [[107.5, 5], [107.5, 5], [107.5, 5], [107.5, 5]]},
+                    {id: 'ex-rdl', sets: [[90, 8], [90, 8], [90, 8]]}
                 ]),
                 makeWorkout('seed-7', 'Push Day', 8, 3060, 2880, true, 'Consistent progression week 3.', [
-                    { id: 'ex-bench', sets: [[82.5, 6], [82.5, 6], [82.5, 6]] },
-                    { id: 'ex-incline-db', sets: [[28, 8], [28, 8], [28, 8]] },
-                    { id: 'ex-ohp', sets: [[47.5, 8], [47.5, 8], [47.5, 7]] }
+                    {id: 'ex-bench', sets: [[82.5, 6], [82.5, 6], [82.5, 6]]},
+                    {id: 'ex-incline-db', sets: [[28, 8], [28, 8], [28, 8]]},
+                    {id: 'ex-ohp', sets: [[47.5, 8], [47.5, 8], [47.5, 7]]}
                 ]),
                 makeWorkout('seed-6', 'Pull Day', 10, 2940, 2760, true, 'Increased row weight cleanly.', [
-                    { id: 'ex-deadlift', sets: [[125, 5], [125, 5], [125, 5]] },
-                    { id: 'ex-bb-row', sets: [[72.5, 8], [72.5, 8], [72.5, 8]] },
-                    { id: 'ex-bb-curl', sets: [[32.5, 10], [32.5, 10], [32.5, 10]] }
+                    {id: 'ex-deadlift', sets: [[125, 5], [125, 5], [125, 5]]},
+                    {id: 'ex-bb-row', sets: [[72.5, 8], [72.5, 8], [72.5, 8]]},
+                    {id: 'ex-bb-curl', sets: [[32.5, 10], [32.5, 10], [32.5, 10]]}
                 ]),
                 makeWorkout('seed-5', 'Leg Day', 12, 3300, 3060, true, 'Hard work but all reps completed.', [
-                    { id: 'ex-squat', sets: [[105, 5], [105, 5], [105, 5], [105, 5]] },
-                    { id: 'ex-rdl', sets: [[87.5, 8], [87.5, 8], [87.5, 8]] }
+                    {id: 'ex-squat', sets: [[105, 5], [105, 5], [105, 5], [105, 5]]},
+                    {id: 'ex-rdl', sets: [[87.5, 8], [87.5, 8], [87.5, 8]]}
                 ]),
                 makeWorkout('seed-4', 'Push Day', 15, 3000, 2820, true, 'Added 2.5kg to barbell bench.', [
-                    { id: 'ex-bench', sets: [[80, 6], [80, 6], [80, 6]] },
-                    { id: 'ex-incline-db', sets: [[26, 10], [26, 9], [26, 8]] },
-                    { id: 'ex-ohp', sets: [[45, 8], [45, 8], [45, 8]] }
+                    {id: 'ex-bench', sets: [[80, 6], [80, 6], [80, 6]]},
+                    {id: 'ex-incline-db', sets: [[26, 10], [26, 9], [26, 8]]},
+                    {id: 'ex-ohp', sets: [[45, 8], [45, 8], [45, 8]]}
                 ]),
                 makeWorkout('seed-3', 'Pull Day', 17, 2900, 2720, true, 'Controlled tempo on rows.', [
-                    { id: 'ex-deadlift', sets: [[120, 5], [120, 5], [120, 5]] },
-                    { id: 'ex-bb-row', sets: [[70, 8], [70, 8], [70, 8]] },
-                    { id: 'ex-bb-curl', sets: [[30, 10], [30, 10], [30, 10]] }
+                    {id: 'ex-deadlift', sets: [[120, 5], [120, 5], [120, 5]]},
+                    {id: 'ex-bb-row', sets: [[70, 8], [70, 8], [70, 8]]},
+                    {id: 'ex-bb-curl', sets: [[30, 10], [30, 10], [30, 10]]}
                 ]),
                 makeWorkout('seed-2', 'Leg Day', 22, 3240, 3000, true, 'Baseline leg session for progressive overload.', [
-                    { id: 'ex-squat', sets: [[100, 5], [100, 5], [100, 5], [100, 5]] },
-                    { id: 'ex-rdl', sets: [[82.5, 8], [82.5, 8], [82.5, 8]] }
+                    {id: 'ex-squat', sets: [[100, 5], [100, 5], [100, 5], [100, 5]]},
+                    {id: 'ex-rdl', sets: [[82.5, 8], [82.5, 8], [82.5, 8]]}
                 ]),
                 makeWorkout('seed-1', 'Push Day', 23, 2940, 2760, true, 'Baseline push session.', [
-                    { id: 'ex-bench', sets: [[77.5, 6], [77.5, 6], [77.5, 6]] },
-                    { id: 'ex-incline-db', sets: [[24, 10], [24, 10], [24, 9]] },
-                    { id: 'ex-ohp', sets: [[42.5, 8], [42.5, 8], [42.5, 8]] }
+                    {id: 'ex-bench', sets: [[77.5, 6], [77.5, 6], [77.5, 6]]},
+                    {id: 'ex-incline-db', sets: [[24, 10], [24, 10], [24, 9]]},
+                    {id: 'ex-ohp', sets: [[42.5, 8], [42.5, 8], [42.5, 8]]}
                 ])
             ];
         }
@@ -875,15 +1056,15 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    state = { ...state, ...parsed };
+                    state = {...state, ...parsed};
                 }
-            } catch (e) { console.error('Failed to load state:', e); }
+            } catch (e) {console.error('Failed to load state:', e);}
         }
 
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) { console.error('Failed to save state:', e); }
+            } catch (e) {console.error('Failed to save state:', e);}
         }
 
         // Unit Helpers
@@ -945,11 +1126,11 @@
                 renderHistoryLog();
             }
             if (viewName === 'settings') updateGHUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
         function getExerciseById(id) {
-            return state.exercises.find(e => e.id === id) || { id, name: 'Exercise', group: 'Other' };
+            return state.exercises.find(e => e.id === id) || {id, name: 'Exercise', group: 'Other'};
         }
         function getPreviousExerciseSets(exerciseId) {
             for (const w of state.history) {
@@ -1034,7 +1215,7 @@
                         }
                     }
                 });
-                tokenClient.requestAccessToken({ prompt: 'consent' });
+                tokenClient.requestAccessToken({prompt: 'consent'});
             } catch (e) {
                 console.error(e);
                 showToast('OAuth failed — check your Client ID & authorised origin', 'fa-circle-exclamation', 'text-rose-400');
@@ -1042,88 +1223,105 @@
         }
 
         // Build exact Google Health API v4 Exercise DataPoint payload
+
         function buildGoogleHealthPayload(workout) {
             const start = new Date(workout.startTime || workout.date);
             const end = new Date(start.getTime() + (workout.durationSec || 0) * 1000);
             const activeSec = workout.activeDurationSec || workout.durationSec || 0;
-            const summaryText = workout.exercises.map(ex => {
+            const toUtcOffset = (d) =& gt; `${-d.getTimezoneOffset() * 60}s`;
+            const summaryText = workout.exercises.map(ex =& gt; {
                 const name = getExerciseById(ex.exerciseId).name;
                 return `${name}: ${ex.sets.length} sets`;
             }).join(' | ');
-
-            return {
-                dataTypeName: 'exercise',
-                interval: {
-                    startTime: start.toISOString(),
-                    endTime: end.toISOString()
+            const payload = {
+                dataSource: {
+                    recordingMethod: 'ACTIVELY_MEASURED',
+                    platform: 'GOOGLE_WEB_API'
                 },
-                activeDuration: `${activeSec}s`,
-                exerciseType: 'STRENGTH_TRAINING',
-                title: workout.name || 'Strength Workout',
-                notes: `${workout.notes ? workout.notes + ' — ' : ''}Logged in IronLog (${Math.round(workout.volumeKg || 0)} kg total volume). ${summaryText}`,
-                events: (workout.pauseEvents || []).map(ev => ({
-                    eventType: ev.type,
-                    timestamp: new Date(ev.timestamp).toISOString()
-                }))
+                exercise: {
+                    interval: {
+                        startTime: start.toISOString(),
+                        startUtcOffset: toUtcOffset(start),
+                        endTime: end.toISOString(),
+                        endUtcOffset: toUtcOffset(end)
+                    },
+                    exerciseType: 'OTHER',
+                    displayName: workout.name || 'Strength Workout',
+                    activeDuration: `${activeSec}s`,
+                    metricsSummary: {},
+                    notes: `${workout.notes ? workout.notes + ' — ' : ''}Logged in IronLog (${Math.round(workout.volumeKg || 0)} kg total volume). ${summaryText}`
+                }
             };
+            const events = (workout.pauseEvents || []).map(ev =& gt; {
+                const evDate = new Date(ev.timestamp);
+                return {
+                    eventTime: evDate.toISOString(),
+                    eventUtcOffset: toUtcOffset(evDate),
+                    exerciseEventType: ev.type
+                };
+            });
+            if (events.length & gt; 0) {
+                payload.exercise.exerciseEvents = events;
+            }
+            return payload;
         }
 
-async function pushWorkoutToGoogleHealth(workoutId) {
-  const w = state.history.find(x => x.id === workoutId);
-  if (!w) return false;
-  const payload = buildGoogleHealthPayload(w);
+        async function pushWorkoutToGoogleHealth(workoutId) {
+            const w = state.history.find(x => x.id === workoutId);
+            if (!w) return false;
+            const payload = buildGoogleHealthPayload(w);
 
-  if (ghAccessToken) {
-    try {
-      const res = await fetch(GH_API_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${ghAccessToken}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
+            if (ghAccessToken) {
+                try {
+                    const res = await fetch(GH_API_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${ghAccessToken}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
 
-      if (!res.ok) {
-        let detail = '';
-        try {
-          const errBody = await res.json();
-          detail = errBody?.error?.message || JSON.stringify(errBody);
-        } catch {
-          detail = await res.text().catch(() => '');
+                    if (!res.ok) {
+                        let detail = '';
+                        try {
+                            const errBody = await res.json();
+                            detail = errBody?.error?.message || JSON.stringify(errBody);
+                        } catch {
+                            detail = await res.text().catch(() => '');
+                        }
+                        throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+                    }
+
+                    w.ghSynced = true;
+                    w.ghSyncedAt = new Date().toISOString();
+                    saveState();
+                    updateGHUI();
+                    renderDashboard();
+                    renderHistoryLog();
+                    showToast(`"${w.name}" saved to Google Health!`, 'fa-heart-pulse', 'text-emerald-400');
+                    return true;
+                } catch (err) {
+                    console.error('Google Health API sync error:', err);
+                    showToast(`Sync failed (${err.message})`, 'fa-circle-exclamation', 'text-rose-400');
+                    return false;
+                }
+            } else if (state.ghDemoMode) {
+                // Simulate realistic network sync
+                await new Promise(r => setTimeout(r, 450));
+                w.ghSynced = true;
+                w.ghSyncedAt = new Date().toISOString();
+                saveState();
+                updateGHUI();
+                renderDashboard();
+                renderHistoryLog();
+                showToast(`"${w.name}" synced to Google Health (Demo Mode)`, 'fa-heart-pulse', 'text-sky-400');
+                return true;
+            } else {
+                showToast('Connect Google Account or enable Demo Mode in Settings', 'fa-circle-exclamation', 'text-amber-400');
+                return false;
+            }
         }
-        throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
-      }
-
-      w.ghSynced = true;
-      w.ghSyncedAt = new Date().toISOString();
-      saveState();
-      updateGHUI();
-      renderDashboard();
-      renderHistoryLog();
-      showToast(`"${w.name}" saved to Google Health!`, 'fa-heart-pulse', 'text-emerald-400');
-      return true;
-    } catch (err) {
-      console.error('Google Health API sync error:', err);
-      showToast(`Sync failed (${err.message})`, 'fa-circle-exclamation', 'text-rose-400');
-      return false;
-    }
-  } else if (state.ghDemoMode) {
-    // Simulate realistic network sync
-    await new Promise(r => setTimeout(r, 450));
-    w.ghSynced = true;
-    w.ghSyncedAt = new Date().toISOString();
-    saveState();
-    updateGHUI();
-    renderDashboard();
-    renderHistoryLog();
-    showToast(`"${w.name}" synced to Google Health (Demo Mode)`, 'fa-heart-pulse', 'text-sky-400');
-    return true;
-  } else {
-    showToast('Connect Google Account or enable Demo Mode in Settings', 'fa-circle-exclamation', 'text-amber-400');
-    return false;
-  }
-}
 
         async function syncAllPendingWorkouts() {
             const pending = state.history.filter(w => !w.ghSynced);
@@ -1161,11 +1359,11 @@ async function pushWorkoutToGoogleHealth(workoutId) {
         }
         function downloadLatestPayload() {
             const text = document.getElementById('payload-preview-code').textContent;
-            const blob = new Blob([text], { type: 'application/json' });
+            const blob = new Blob([text], {type: 'application/json'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `google-health-exercise-${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `google-health-exercise-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Payload exported');
@@ -1207,16 +1405,16 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="font-bold text-white text-sm truncate">${escapeHtml(w.name)}</h4>
                                 ${w.ghSynced
-                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-check mr-1"></i>Synced</span>`
-                                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Pending Sync</span>`
-                                }
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-check mr-1"></i>Synced</span>`
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Pending Sync</span>`
+                    }
                             </div>
                             <p class="text-xs text-slate-400 mt-0.5">${formatDate(w.date)} • ${formatDuration(w.activeDurationSec || w.durationSec)} active • ${Math.round(displayWeight(w.volumeKg || 0)).toLocaleString('en-GB')} ${state.unit}</p>
                         </div>
                         ${!w.ghSynced
-                            ? `<button onclick="pushWorkoutToGoogleHealth('${w.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 border border-sky-500/30 text-xs font-semibold transition-colors"><i class="fa-solid fa-heart-pulse mr-1"></i>Sync</button>`
-                            : `<i class="fa-solid fa-heart-pulse text-emerald-400/70 text-sm shrink-0"></i>`
-                        }
+                        ? `<button onclick="pushWorkoutToGoogleHealth('${w.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 border border-sky-500/30 text-xs font-semibold transition-colors"><i class="fa-solid fa-heart-pulse mr-1"></i>Sync</button>`
+                        : `<i class="fa-solid fa-heart-pulse text-emerald-400/70 text-sm shrink-0"></i>`
+                    }
                     </div>
                 `).join('');
             }
@@ -1247,7 +1445,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
 
         // ==================== ACTIVE WORKOUT LOGGER ====================
         function startEmptyWorkout() {
-            if (state.activeWorkout) { switchView('workout'); return; }
+            if (state.activeWorkout) {switchView('workout'); return;}
             state.activeWorkout = {
                 id: 'wo-' + Date.now(),
                 name: 'New Workout',
@@ -1287,7 +1485,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                             completed: false
                         });
                     }
-                    return { exerciseId: re.exerciseId, sets };
+                    return {exerciseId: re.exerciseId, sets};
                 })
             };
             saveState();
@@ -1311,13 +1509,13 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             if (!state.activeWorkout.isPaused) {
                 state.activeWorkout.isPaused = true;
                 state.activeWorkout.pausedAt = now;
-                state.activeWorkout.pauseEvents.push({ type: 'PAUSE', timestamp: now });
+                state.activeWorkout.pauseEvents.push({type: 'PAUSE', timestamp: now});
                 showToast('Workout paused (excluded from active time)', 'fa-pause', 'text-amber-400');
             } else {
                 state.activeWorkout.totalPausedMs += (now - state.activeWorkout.pausedAt);
                 state.activeWorkout.isPaused = false;
                 state.activeWorkout.pausedAt = null;
-                state.activeWorkout.pauseEvents.push({ type: 'RESUME', timestamp: now });
+                state.activeWorkout.pauseEvents.push({type: 'RESUME', timestamp: now});
                 showToast('Workout resumed!', 'fa-play', 'text-emerald-400');
             }
             saveState();
@@ -1403,9 +1601,9 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                         </div>
                         <div class="space-y-2">
                             ${ex.sets.map((s, setIdx) => {
-                                const prev = prevSets[setIdx];
-                                const prevText = prev ? `${displayWeight(prev.weightKg)} ${state.unit} × ${prev.reps}` : '—';
-                                return `
+                    const prev = prevSets[setIdx];
+                    const prevText = prev ? `${displayWeight(prev.weightKg)} ${state.unit} × ${prev.reps}` : '—';
+                    return `
                                 <div class="grid grid-cols-12 gap-2 items-center p-1 rounded-xl transition-colors ${s.completed ? 'bg-emerald-500/15' : 'bg-slate-900/50'}">
                                     <div class="col-span-1 text-center text-xs font-bold text-slate-300">${setIdx + 1}</div>
                                     <div class="col-span-4 text-center text-[11px] text-slate-400 truncate">${prevText}</div>
@@ -1421,7 +1619,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                                         </button>
                                     </div>
                                 </div>`;
-                            }).join('')}
+                }).join('')}
                         </div>
                         <div class="flex items-center gap-2 mt-3">
                             <button onclick="addSetToExercise(${exIdx})" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700/80 transition-colors"><i class="fa-solid fa-plus mr-1"></i>Add Set</button>
@@ -1432,8 +1630,8 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             }).join('');
         }
 
-        function updateActiveWorkoutName(val) { if (state.activeWorkout) { state.activeWorkout.name = val.trim() || 'Workout'; saveState(); } }
-        function updateActiveWorkoutNotes(val) { if (state.activeWorkout) { state.activeWorkout.notes = val; saveState(); } }
+        function updateActiveWorkoutName(val) {if (state.activeWorkout) {state.activeWorkout.name = val.trim() || 'Workout'; saveState();} }
+        function updateActiveWorkoutNotes(val) {if (state.activeWorkout) {state.activeWorkout.notes = val; saveState();} }
         function updateSet(exIdx, setIdx, field, value) {
             if (!state.activeWorkout) return;
             const set = state.activeWorkout.exercises[exIdx].sets[setIdx];
@@ -1453,12 +1651,12 @@ async function pushWorkoutToGoogleHealth(workoutId) {
         function addSetToExercise(exIdx) {
             const ex = state.activeWorkout.exercises[exIdx];
             const last = ex.sets[ex.sets.length - 1];
-            ex.sets.push({ weightKg: last ? last.weightKg : 0, reps: last ? last.reps : 8, completed: false });
+            ex.sets.push({weightKg: last ? last.weightKg : 0, reps: last ? last.reps : 8, completed: false});
             saveState(); renderActiveWorkout();
         }
         function removeLastSet(exIdx) {
             const ex = state.activeWorkout.exercises[exIdx];
-            if (ex.sets.length > 1) { ex.sets.pop(); saveState(); renderActiveWorkout(); }
+            if (ex.sets.length > 1) {ex.sets.pop(); saveState(); renderActiveWorkout();}
         }
         function removeExerciseFromWorkout(exIdx) {
             state.activeWorkout.exercises.splice(exIdx, 1); saveState(); renderActiveWorkout();
@@ -1467,7 +1665,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             if (!state.activeWorkout) return;
             let sets = 0, volKg = 0;
             state.activeWorkout.exercises.forEach(ex => ex.sets.forEach(s => {
-                if (s.completed) { sets++; volKg += (s.weightKg || 0) * (s.reps || 0); }
+                if (s.completed) {sets++; volKg += (s.weightKg || 0) * (s.reps || 0);}
             }));
             document.getElementById('active-stats-summary').textContent = `${sets} completed sets • ${Math.round(displayWeight(volKg)).toLocaleString('en-GB')} ${state.unit}`;
         }
@@ -1531,7 +1729,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             state.activeWorkout.exercises.forEach(ex => {
                 const doneSets = ex.sets.filter(s => s.completed);
                 if (doneSets.length > 0) {
-                    completedExercises.push({ exerciseId: ex.exerciseId, sets: doneSets });
+                    completedExercises.push({exerciseId: ex.exerciseId, sets: doneSets});
                     let max1RM = 0;
                     doneSets.forEach(s => {
                         totalSets++;
@@ -1676,7 +1874,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             renderRoutineModalExercises();
             document.getElementById('routine-modal').classList.remove('hidden');
         }
-        function closeRoutineModal() { document.getElementById('routine-modal').classList.add('hidden'); }
+        function closeRoutineModal() {document.getElementById('routine-modal').classList.add('hidden');}
         function renderRoutineModalExercises() {
             const box = document.getElementById('routine-modal-exercises');
             box.innerHTML = editingRoutineExercises.map((e, idx) => `
@@ -1697,9 +1895,9 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             }
             if (editingRoutineId) {
                 const idx = state.routines.findIndex(r => r.id === editingRoutineId);
-                if (idx !== -1) state.routines[idx] = { id: editingRoutineId, name, exercises: editingRoutineExercises };
+                if (idx !== -1) state.routines[idx] = {id: editingRoutineId, name, exercises: editingRoutineExercises};
             } else {
-                state.routines.push({ id: 'rt-' + Date.now(), name, exercises: editingRoutineExercises });
+                state.routines.push({id: 'rt-' + Date.now(), name, exercises: editingRoutineExercises});
             }
             saveState(); closeRoutineModal(); renderRoutines(); showToast('Routine saved!');
         }
@@ -1717,7 +1915,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             renderCategoryFilters(); renderExercisePicker();
             document.getElementById('exercise-modal').classList.remove('hidden');
         }
-        function closeExerciseModal() { document.getElementById('exercise-modal').classList.add('hidden'); }
+        function closeExerciseModal() {document.getElementById('exercise-modal').classList.add('hidden');}
         function renderCategoryFilters() {
             const groups = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
             document.getElementById('exercise-category-filters').innerHTML = groups.map(g => `
@@ -1738,18 +1936,18 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             if (exerciseModalTarget === 'workout' && state.activeWorkout) {
                 const prev = getPreviousExerciseSets(exerciseId);
                 state.activeWorkout.exercises.push({
-                    exerciseId, sets: [{ weightKg: prev[0] ? prev[0].weightKg : 0, reps: prev[0] ? prev[0].reps : 8, completed: false }]
+                    exerciseId, sets: [{weightKg: prev[0] ? prev[0].weightKg : 0, reps: prev[0] ? prev[0].reps : 8, completed: false}]
                 });
                 saveState(); renderActiveWorkout();
             } else if (exerciseModalTarget === 'routine') {
-                editingRoutineExercises.push({ exerciseId, targetSets: 3 }); renderRoutineModalExercises();
+                editingRoutineExercises.push({exerciseId, targetSets: 3}); renderRoutineModalExercises();
             }
             closeExerciseModal();
         }
         function addCustomExercise() {
             const nameInput = document.getElementById('custom-exercise-name');
             const name = nameInput.value.trim(); if (!name) return;
-            const newEx = { id: 'ex-custom-' + Date.now(), name, group: document.getElementById('custom-exercise-group').value };
+            const newEx = {id: 'ex-custom-' + Date.now(), name, group: document.getElementById('custom-exercise-group').value};
             state.exercises.unshift(newEx); saveState(); nameInput.value = ''; selectExercise(newEx.id); showToast(`Added "${name}"`);
         }
 
@@ -1791,7 +1989,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                 if (!weeklyMap[key]) {
                     weeklyMap[key] = {
                         weekStart: mon,
-                        label: `W/C ${mon.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`,
+                        label: `W/C ${mon.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})}`,
                         maxWeightKg: 0,
                         est1RMKg: 0,
                         volumeKg: 0
@@ -1810,7 +2008,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             const emptyMsg = document.getElementById('chart-empty-msg');
             const tbody = document.getElementById('overload-table-body');
 
-            if (overloadChartInstance) { overloadChartInstance.destroy(); overloadChartInstance = null; }
+            if (overloadChartInstance) {overloadChartInstance.destroy(); overloadChartInstance = null;}
 
             if (weeks.length === 0) {
                 canvas.classList.add('hidden');
@@ -1843,10 +2041,10 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                 },
                 options: {
                     responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Inter' } } } },
+                    plugins: {legend: {labels: {color: '#cbd5e1', font: {family: 'Inter'}}}},
                     scales: {
-                        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }
+                        x: {ticks: {color: '#94a3b8'}, grid: {color: 'rgba(148,163,184,0.1)'}},
+                        y: {ticks: {color: '#94a3b8'}, grid: {color: 'rgba(148,163,184,0.1)'}}
                     }
                 }
             });
@@ -1888,9 +2086,9 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="font-bold text-white text-sm sm:text-base">${escapeHtml(w.name)}</h4>
                                 ${w.ghSynced
-                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-check mr-1"></i>Synced</span>`
-                                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Pending Sync</span>`
-                                }
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-check mr-1"></i>Synced</span>`
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Pending Sync</span>`
+                }
                             </div>
                             <p class="text-xs text-slate-400 mt-0.5">${formatDate(w.date)} • ${formatDuration(w.activeDurationSec || w.durationSec)} active • ${w.totalSets} sets</p>
                         </div>
@@ -1902,11 +2100,11 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                     <div class="px-4 pb-4 pt-3 border-t border-slate-700/50 space-y-3">
                         ${w.notes ? `<p class="text-xs italic text-slate-300 bg-slate-900/60 p-2.5 rounded-xl border border-slate-700/40">"${escapeHtml(w.notes)}"</p>` : ''}
                         ${w.exercises.map(ex => {
-                            const isPR = ex.sets.some(s => {
-                                const est = s.reps > 0 ? s.weightKg * (1 + s.reps / 30) : 0;
-                                return prMap[ex.exerciseId] && Math.abs(est - prMap[ex.exerciseId].est1RM) < 0.01;
-                            });
-                            return `
+                    const isPR = ex.sets.some(s => {
+                        const est = s.reps > 0 ? s.weightKg * (1 + s.reps / 30) : 0;
+                        return prMap[ex.exerciseId] && Math.abs(est - prMap[ex.exerciseId].est1RM) < 0.01;
+                    });
+                    return `
                             <div class="bg-slate-900/50 rounded-xl p-3 border border-slate-700/40">
                                 <div class="flex items-center justify-between mb-1.5">
                                     <span class="text-xs font-bold text-white">${escapeHtml(getExerciseById(ex.exerciseId).name)}</span>
@@ -1916,12 +2114,12 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                                     ${ex.sets.map((s, si) => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300">${si + 1}: <strong class="text-white">${displayWeight(s.weightKg)} ${state.unit}</strong> × ${s.reps}</span>`).join('')}
                                 </div>
                             </div>`;
-                        }).join('')}
+                }).join('')}
                         <div class="flex items-center justify-between pt-2 border-t border-slate-700/40">
                             ${!w.ghSynced
-                                ? `<button onclick="pushWorkoutToGoogleHealth('${w.id}')" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-heart-pulse"></i> Push to Google Health</button>`
-                                : `<span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>Saved to Google Health</span>`
-                            }
+                    ? `<button onclick="pushWorkoutToGoogleHealth('${w.id}')" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-heart-pulse"></i> Push to Google Health</button>`
+                    : `<span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>Saved to Google Health</span>`
+                }
                             <button onclick="confirmDeleteWorkout('${w.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 text-xs font-semibold border border-slate-700 transition-colors"><i class="fa-solid fa-trash-can mr-1"></i>Delete</button>
                         </div>
                     </div>
@@ -1941,7 +2139,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             state.history.forEach(w => w.exercises.forEach(ex => ex.sets.forEach(s => {
                 const est1RM = s.reps > 0 ? s.weightKg * (1 + s.reps / 30) : 0;
                 if (!prs[ex.exerciseId] || est1RM > prs[ex.exerciseId].est1RM) {
-                    prs[ex.exerciseId] = { exerciseId: ex.exerciseId, est1RM, weightKg: s.weightKg, reps: s.reps, date: w.date };
+                    prs[ex.exerciseId] = {exerciseId: ex.exerciseId, est1RM, weightKg: s.weightKg, reps: s.reps, date: w.date};
                 }
             })));
             return prs;
@@ -1949,10 +2147,10 @@ async function pushWorkoutToGoogleHealth(workoutId) {
 
         // ==================== BACKUP & RESET ====================
         function exportData() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `ironlog-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.href = url; a.download = `ironlog-backup-${new Date().toISOString().slice(0, 10)}.json`;
             a.click(); URL.revokeObjectURL(url); showToast('Backup exported');
         }
         function importData(event) {
@@ -1962,10 +2160,10 @@ async function pushWorkoutToGoogleHealth(workoutId) {
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed && Array.isArray(parsed.history) && Array.isArray(parsed.routines)) {
-                        state = { ...state, ...parsed }; saveState(); updateUnitUI(); updateGHUI(); renderDashboard();
+                        state = {...state, ...parsed}; saveState(); updateUnitUI(); updateGHUI(); renderDashboard();
                         showToast('Backup imported!');
                     } else showToast('Invalid backup file', 'fa-circle-exclamation', 'text-rose-400');
-                } catch { showToast('Failed to read JSON file', 'fa-circle-exclamation', 'text-rose-400'); }
+                } catch {showToast('Failed to read JSON file', 'fa-circle-exclamation', 'text-rose-400');}
             };
             reader.readAsText(file); event.target.value = '';
         }
@@ -1986,10 +2184,10 @@ async function pushWorkoutToGoogleHealth(workoutId) {
         function openConfirmModal(title, message, onConfirm) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
-            document.getElementById('confirm-action-btn').onclick = () => { closeConfirmModal(); onConfirm(); };
+            document.getElementById('confirm-action-btn').onclick = () => {closeConfirmModal(); onConfirm();};
             document.getElementById('confirm-modal').classList.remove('hidden');
         }
-        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+        function closeConfirmModal() {document.getElementById('confirm-modal').classList.add('hidden');}
         let toastTimer = null;
         function showToast(msg, icon = 'fa-circle-check', color = 'text-emerald-400') {
             const toast = document.getElementById('toast');
@@ -2011,7 +2209,7 @@ async function pushWorkoutToGoogleHealth(workoutId) {
             return h > 0 ? `${h}h ${m}m` : `${Math.max(1, m)}m`;
         }
         function formatDate(iso) {
-            return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            return new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
         }
         function escapeHtml(str) {
             const div = document.createElement('div'); div.textContent = str; return div.innerHTML;
@@ -2019,15 +2217,16 @@ async function pushWorkoutToGoogleHealth(workoutId) {
 
         window.addEventListener('DOMContentLoaded', init);
     </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => {
-        console.log('Service worker registration failed:', err);
-      });
-    });
-  }
-</script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.log('Service worker registration failed:', err);
+                });
+            });
+        }
+    </script>
 
 </body>
+
 </html>
